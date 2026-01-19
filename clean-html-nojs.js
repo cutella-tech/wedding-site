@@ -14,10 +14,10 @@ html = html.replace(/<link rel="dns-prefetch"[^>]*>/g, '');
 console.log('✅ Removed preconnect/dns-prefetch');
 
 // STEP 3: Localize image URLs
-html = html.replace(/https:\/\/images\.zola\.com\/[^"'\)]+/g, '/images/couple-photos/');
+html = html.replace(/https:\/\/images\.zola\.com\//g, '/images/couple-photos/');
 console.log('✅ Localized couple photos');
 
-html = html.replace(/https:\/\/ucarecdn\.com\/[^"'\)]+/g, '/images/couple-photos/');
+html = html.replace(/https:\/\/ucarecdn\.com\//g, '/images/couple-photos/');
 console.log('✅ Localized ucarecdn images');
 
 // STEP 4: Localize CSS URLs
