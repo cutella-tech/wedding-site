@@ -86,6 +86,89 @@
     }
   }
 
+  const intro = document.querySelector("[data-intro]");
+  if (intro) {
+    const monogram = document.querySelector(".hero-monogram");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const introDurationMs = 4200;
+    const introDelayMs = 0;
+    let introStarted = false;
+    let introFinished = false;
+
+    const updateSealPosition = () => {
+      if (!monogram) {
+        return;
+      }
+      const rect = monogram.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const openCenterX = centerX;
+      const openCenterY = centerY - window.innerHeight * 0.25;
+      const viewportCenterX = window.innerWidth / 2;
+      const viewportCenterY = window.innerHeight / 2;
+      const panFactor = 3;
+      const panX = (viewportCenterX - openCenterX) * panFactor;
+      const panY = (viewportCenterY - openCenterY) * panFactor;
+      intro.style.setProperty("--seal-center-x", `${centerX}px`);
+      intro.style.setProperty("--seal-center-y", `${centerY}px`);
+      intro.style.setProperty("--open-center-x", `${openCenterX}px`);
+      intro.style.setProperty("--open-center-y", `${openCenterY}px`);
+      intro.style.setProperty("--intro-pan-x", `${panX}px`);
+      intro.style.setProperty("--intro-pan-y", `${panY}px`);
+    };
+
+    const finishIntro = () => {
+      if (introFinished) {
+        return;
+      }
+      introFinished = true;
+      intro.classList.add("is-hidden");
+      document.body.classList.remove("intro-lock");
+    };
+
+    const startIntro = () => {
+      if (introStarted) {
+        return;
+      }
+      introStarted = true;
+
+      if (prefersReducedMotion) {
+        finishIntro();
+        return;
+      }
+
+      intro.classList.add("is-animated");
+      intro.addEventListener(
+        "animationend",
+        (event) => {
+          if (event.target === intro) {
+            finishIntro();
+          }
+        },
+        { once: true }
+      );
+      window.setTimeout(finishIntro, introDurationMs + introDelayMs + 400);
+    };
+
+    document.body.classList.add("intro-lock");
+    updateSealPosition();
+    window.requestAnimationFrame(updateSealPosition);
+    window.setTimeout(updateSealPosition, 200);
+
+    window.addEventListener("resize", () => {
+      window.requestAnimationFrame(updateSealPosition);
+    });
+    window.addEventListener("load", updateSealPosition);
+    intro.addEventListener("click", startIntro, { once: true });
+    intro.addEventListener("touchend", startIntro, { once: true });
+    intro.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        startIntro();
+      }
+    });
+  }
+
   const countdownRoot = document.querySelector("[data-countdown-root]");
   if (countdownRoot) {
     const updateCountdown = () => {
