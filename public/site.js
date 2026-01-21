@@ -89,6 +89,7 @@
   const intro = document.querySelector("[data-intro]");
   if (intro) {
     const monogram = document.querySelector(".hero-monogram");
+    const root = document.documentElement;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const introDurationMs = 4200;
     const introDelayMs = 0;
@@ -102,19 +103,19 @@
       const rect = monogram.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
-      const openCenterX = centerX;
-      const openCenterY = centerY - window.innerHeight * 0.25;
       const viewportCenterX = window.innerWidth / 2;
       const viewportCenterY = window.innerHeight / 2;
-      const panFactor = 3;
-      const panX = (viewportCenterX - openCenterX) * panFactor;
-      const panY = (viewportCenterY - openCenterY) * panFactor;
-      intro.style.setProperty("--seal-center-x", `${centerX}px`);
-      intro.style.setProperty("--seal-center-y", `${centerY}px`);
-      intro.style.setProperty("--open-center-x", `${openCenterX}px`);
-      intro.style.setProperty("--open-center-y", `${openCenterY}px`);
-      intro.style.setProperty("--intro-pan-x", `${panX}px`);
-      intro.style.setProperty("--intro-pan-y", `${panY}px`);
+      const focusCenterX = centerX;
+      const focusCenterY = centerY - window.innerHeight * 0.18;
+      const panFactor = 1;
+      const panX = (focusCenterX - viewportCenterX) * panFactor;
+      const panY = (focusCenterY - viewportCenterY) * panFactor;
+      root.style.setProperty("--seal-center-x", `${centerX}px`);
+      root.style.setProperty("--seal-center-y", `${centerY}px`);
+      root.style.setProperty("--open-center-x", `${viewportCenterX}px`);
+      root.style.setProperty("--open-center-y", `${viewportCenterY}px`);
+      root.style.setProperty("--intro-pan-x", `${panX}px`);
+      root.style.setProperty("--intro-pan-y", `${panY}px`);
     };
 
     const finishIntro = () => {
@@ -123,7 +124,7 @@
       }
       introFinished = true;
       intro.classList.add("is-hidden");
-      document.body.classList.remove("intro-lock");
+      document.body.classList.remove("intro-lock", "intro-active", "intro-animating");
     };
 
     const startIntro = () => {
@@ -138,6 +139,7 @@
       }
 
       intro.classList.add("is-animated");
+      document.body.classList.add("intro-animating");
       intro.addEventListener(
         "animationend",
         (event) => {
@@ -150,10 +152,15 @@
       window.setTimeout(finishIntro, introDurationMs + introDelayMs + 400);
     };
 
-    document.body.classList.add("intro-lock");
+    document.body.classList.add("intro-lock", "intro-active");
     updateSealPosition();
     window.requestAnimationFrame(updateSealPosition);
     window.setTimeout(updateSealPosition, 200);
+
+    if (prefersReducedMotion) {
+      finishIntro();
+      return;
+    }
 
     window.addEventListener("resize", () => {
       window.requestAnimationFrame(updateSealPosition);
