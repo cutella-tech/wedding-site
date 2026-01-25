@@ -313,6 +313,17 @@ main {
   background: transparent;
   opacity: 1;
   pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.envelope-wrapper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
 }
 .intro-envelope:not(.is-animated) {
   cursor: pointer;
@@ -337,10 +348,9 @@ body.intro-animating .page {
   animation: page-zoom var(--intro-duration) var(--intro-ease) forwards;
 }
 .envelope {
-  position: absolute;
+  position: relative;
   width: var(--envelope-width);
   height: var(--envelope-height);
-  inset: 0;
   border-radius: 0;
   overflow: hidden;
   perspective: 1200px;
@@ -563,91 +573,83 @@ body.intro-animating .page {
   height: var(--seal-size);
   transform: translate(-50%, 30%) translateZ(2px);
   border-radius: 50%;
-  background-color: #8B6914;
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(255, 246, 214, 0.95),
+    rgba(255, 214, 129, 0.85) 45%,
+    rgba(183, 122, 54, 0.9) 65%,
+    rgba(81, 45, 17, 1) 100%
+  );
   box-shadow:
-    0 20px 40px rgba(0, 0, 0, 0.35),
-    0 12px 24px rgba(0, 0, 0, 0.28),
-    0 6px 12px rgba(0, 0, 0, 0.22),
-    inset 0 10px 18px rgba(255, 250, 205, 0.45),
-    inset 0 -6px 16px rgba(139, 105, 20, 0.38),
-    inset 2px 2px 6px rgba(255, 250, 205, 0.38),
-    inset -3px -3px 8px rgba(101, 67, 33, 0.24),
-    inset 2px 2px 8px rgba(255, 240, 200, 0.6),
-    inset -2px -2px 8px rgba(0, 0, 0, 0.5);
-  z-index: 6;
+    0 28px 45px rgba(0, 0, 0, 0.45),
+    inset 0 26px 40px rgba(255, 255, 255, 0.35),
+    inset 0 -20px 26px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   overflow: hidden;
+  z-index: 6;
+  filter: saturate(1.2);
 }
 .wax-seal::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 12%;
   border-radius: 50%;
-  background-image:
-    url("seal.jpg"),
-    radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.65) 0%, transparent 24%),
-    radial-gradient(circle at 32% 15%, rgba(255, 223, 150, 0.55) 0%, transparent 18%);
-  background-size: cover;
-    background-color:
-    radial-gradient(circle at 52% 32%, rgba(255, 255, 255, 0.58) 0%, transparent 22%),
-    radial-gradient(circle at 68% 18%, rgba(255, 223, 150, 0.52) 0%, transparent 16%),
-    radial-gradient(circle at 82% 38%, rgba(255, 255, 255, 0.6) 0%, transparent 20%),
-    radial-gradient(circle at 24% 52%, rgba(255, 223, 150, 0.48) 0%, transparent 18%),
-    radial-gradient(circle at 58% 66%, rgba(255, 255, 255, 0.55) 0%, transparent 22%),
-    radial-gradient(circle at 78% 58%, rgba(255, 223, 150, 0.5) 0%, transparent 16%),
-    radial-gradient(circle at 42% 82%, rgba(255, 255, 255, 0.6) 0%, transparent 20%),
-    radial-gradient(circle at 88% 76%, rgba(255, 223, 150, 0.45) 0%, transparent 18%),
-    radial-gradient(circle at 15% 68%, rgba(255, 255, 255, 0.5) 0%, transparent 24%),
-    radial-gradient(circle at 65% 84%, rgba(255, 223, 150, 0.48) 0%, transparent 20%),
-    radial-gradient(circle at 35% 38%, rgba(255, 255, 255, 0.58) 0%, transparent 16%),
-    radial-gradient(circle at 72% 72%, rgba(255, 223, 150, 0.52) 0%, transparent 22%);
-  background-color: #8B6914;
-   filter: invert(1) blur(2px);
-  opacity: 0.6;
-  z-index: 1;
+  background: url("seal.jpg");
+  background-position: 45% 60%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: invert(1) contrast(1.2) saturate(1.6) brightness(1.1);
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  mask-image: radial-gradient(
+    circle at 50% 45%,
+    rgba(0, 0, 0, 1) 56%,
+    rgba(0, 0, 0, 0.4) 72%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  box-shadow: 0 0 40px rgba(255, 220, 150, 0.35);
+  z-index: 2;
 }
 .wax-seal::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 6%;
   border-radius: 50%;
   background-image:
-    url("seal.jpg"),
-    radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.45) 0%, transparent 28%),
-    radial-gradient(circle at 55% 25%, rgba(255, 223, 150, 0.4) 0%, transparent 20%),
-    radial-gradient(circle at 30% 55%, rgba(255, 255, 255, 0.42) 0%, transparent 24%),
-    radial-gradient(circle at 70% 50%, rgba(255, 223, 150, 0.38) 0%, transparent 22%),
-    radial-gradient(circle at 45% 75%, rgba(255, 255, 255, 0.4) 0%, transparent 26%),
-    radial-gradient(circle at 80% 80%, rgba(255, 223, 150, 0.35) 0%, transparent 18%),
-    radial-gradient(circle at 20% 35%, rgba(255, 255, 255, 0.48) 0%, transparent 20%),
-    radial-gradient(circle at 60% 65%, rgba(255, 223, 150, 0.42) 0%, transparent 24%);
-  background-size: cover;
-    radial-gradient(circle at 30% 55%, rgba(255, 255, 255, 0.42) 0%, transparent 24%),
-    radial-gradient(circle at 70% 50%, rgba(255, 223, 150, 0.38) 0%, transparent 22%),
-    radial-gradient(circle at 45% 75%, rgba(255, 255, 255, 0.4) 0%, transparent 26%),
-    radial-gradient(circle at 80% 80%, rgba(255, 223, 150, 0.35) 0%, transparent 18%),
-    radial-gradient(circle at 20% 35%, rgba(255, 255, 255, 0.48) 0%, transparent 20%),
-    radial-gradient(circle at 60% 65%, rgba(255, 223, 150, 0.42) 0%, transparent 24%);
-  background-color: #8B6914;
-  filter: invert(1) blur(2px);
-  opacity: 0.6;
-  z-index: 2;
-}
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.9) 0, rgba(255, 255, 255, 0) 32%),
+    radial-gradient(circle at 68% 18%, rgba(255, 223, 150, 0.6) 0, rgba(255, 223, 150, 0) 40%),
+    radial-gradient(circle at 40% 65%, rgba(255, 255, 255, 0.55) 0, rgba(255, 255, 255, 0) 30%),
+    radial-gradient(circle at 80% 70%, rgba(255, 233, 195, 0.6) 0, rgba(255, 233, 195, 0) 35%);
+  background-repeat: no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0.35;
+  animation: seal-sparkle 3.4s ease-in-out infinite;
+  transform-origin: center;
+  z-index: 3;
 }
 .envelope-flap--top .wax-seal {
   z-index: 3;
 }
-@keyframes sparkle {
-  0%, 100% {
-    opacity: 0.4;
+@keyframes seal-sparkle {
+  0% {
+    opacity: 0.35;
+    transform: scale(1);
   }
-  25% {
-    opacity: 0.7;
+  20% {
+    opacity: 0.5;
+    transform: scale(1.01);
   }
   50% {
-    opacity: 0.5;
+    opacity: 0.35;
+    transform: scale(0.99);
   }
-  75% {
-    opacity: 0.8;
+  80% {
+    opacity: 0.5;
+    transform: scale(1.01);
+  }
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
   }
 }
 @keyframes envelope-open {
