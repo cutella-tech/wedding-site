@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200">
+  <title>Wedding Wax Seal</title>
+  <desc>A red wax seal with decorative monogram design, suitable for wedding invitation envelopes</desc>
+  
+  <defs>
+    <radialGradient id="sealGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e74c3c"/>
+      <stop offset="70%" stop-color="#c0392b"/>
+      <stop offset="100%" stop-color="#922b21"/>
+    </radialGradient>
+    <radialGradient id="innerGradient" cx="50%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="#e74c3c"/>
+      <stop offset="100%" stop-color="#b03a2e"/>
+    </radialGradient>
+    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <circle cx="50" cy="50" r="48" fill="url(#sealGradient)" filter="url(#dropShadow)"/>
+  
+  <circle cx="50" cy="50" r="40" fill="none" stroke="#a93226" stroke-width="1.5"/>
+  
+  <circle cx="50" cy="50" r="32" fill="url(#innerGradient)"/>
+  
+  <g transform="translate(50, 50)" fill="#f1948a">
+    <path d="M-12 -18 Q-8 -22 0 -20 Q8 -22 12 -18 Q16 -12 14 -4 Q18 0 14 8 Q16 16 8 18 Q0 20 -8 18 Q-16 16 -14 8 Q-18 0 -14 -4 Q-16 -12 -12 -18Z" fill="#d98880"/>
+    <path d="M-6 -12 Q0 -16 6 -12 Q10 -6 6 0 Q10 6 6 12 Q0 16 -6 12 Q-10 6 -6 0 Q-10 -6 -6 -12Z" fill="#e74c3c"/>
+  </g>
+  
+  <g transform="translate(50, 50)" fill="#f5b7b1">
+    <circle cx="0" cy="0" r="3"/>
+    <circle cx="0" cy="-8" r="2"/>
+    <circle cx="0" cy="8" r="2"/>
+    <circle cx="-7" cy="0" r="2"/>
+    <circle cx="7" cy="0" r="2"/>
+  </g>
+  
+  <g transform="translate(50, 50)" fill="#e6b0aa" opacity="0.6">
+    <circle cx="-5" cy="-5" r="1.5"/>
+    <circle cx="5" cy="-5" r="1.5"/>
+    <circle cx="-5" cy="5" r="1.5"/>
+    <circle cx="5" cy="5" r="1.5"/>
+  </g>
+</svg>

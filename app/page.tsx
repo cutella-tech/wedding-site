@@ -64,7 +64,7 @@ export default function Home() {
             
             <Navigation />
             
-            <div className="mt-12 sm:mt-16 space-y-3">
+            <div className="mt-12 sm:mt-16 space-y-3 text-center">
               <div className="text-2xl sm:text-3xl font-serif font-normal text-gray-900">
                 Robert Manschke
               </div>
