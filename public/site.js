@@ -204,11 +204,12 @@
     const headingDisplay = highlightRoot.querySelector("[data-highlight-heading-display]");
     const descriptionDisplay = highlightRoot.querySelector("[data-highlight-description-display]");
     const locationDisplay = highlightRoot.querySelector("[data-highlight-location-display]");
+    const venueContainer = highlightRoot.querySelector("[data-highlight-venue-container]");
     const ctaButton = highlightRoot.querySelector("[data-highlight-cta-display]");
     const navContainer = highlightRoot.querySelector("[data-highlight-nav]");
     const navItems = navContainer ? Array.from(navContainer.querySelectorAll("[data-highlight-item]")) : [];
 
-    if (!displayImage || !headingDisplay || !descriptionDisplay || !locationDisplay || !navContainer || !navItems.length) {
+    if (!displayImage || !headingDisplay || !descriptionDisplay || !navContainer || !navItems.length) {
       return;
     }
 
@@ -266,9 +267,18 @@
         descriptionDisplay.innerHTML = description;
       }
 
-      const location = item.dataset.highlightLocation;
-      if (location) {
-        locationDisplay.textContent = location;
+      // Show/hide venue location container based on attribute
+      if (venueContainer) {
+        const showLocation = item.dataset.highlightShowLocation !== "false";
+        venueContainer.classList.toggle("is-hidden", !showLocation);
+
+        // Update location text only if showing
+        if (showLocation && locationDisplay) {
+          const location = item.dataset.highlightLocation;
+          if (location) {
+            locationDisplay.textContent = location;
+          }
+        }
       }
 
       // Update CTA button text and target
@@ -539,26 +549,25 @@
 
     if (shouldSkipIntro) {
       finishIntro();
-      return;
-    }
-
-    document.body.classList.add("intro-lock", "intro-active");
-    updateSealPosition();
-    window.requestAnimationFrame(updateSealPosition);
-    window.setTimeout(updateSealPosition, 200);
-
-    window.addEventListener("resize", () => {
+    } else {
+      document.body.classList.add("intro-lock", "intro-active");
+      updateSealPosition();
       window.requestAnimationFrame(updateSealPosition);
-    });
-    window.addEventListener("load", updateSealPosition);
-    intro.addEventListener("click", startIntro, { once: true });
-    intro.addEventListener("touchend", startIntro, { once: true });
-    intro.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        startIntro();
-      }
-    });
+      window.setTimeout(updateSealPosition, 200);
+
+      window.addEventListener("resize", () => {
+        window.requestAnimationFrame(updateSealPosition);
+      });
+      window.addEventListener("load", updateSealPosition);
+      intro.addEventListener("click", startIntro, { once: true });
+      intro.addEventListener("touchend", startIntro, { once: true });
+      intro.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          startIntro();
+        }
+      });
+    }
   }
 
   const countdownRoot = document.querySelector("[data-countdown-root]");
