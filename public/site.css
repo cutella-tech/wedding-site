@@ -95,18 +95,6 @@
   --font-monogram: "Playfair Display", "Libre Baskerville", serif;
   --font-serif: "Libre Baskerville", serif;
   --font-sans: "Proxima Nova", "Libre Baskerville", serif;
-  --envelope-olive: #636852;
-  --envelope-olive-dark: #4f5440;
-  --envelope-olive-light: #7b8067;
-  --seal-cream: #C5A028;
-  --seal-cream-dark: #A67C00;
-  --seal-gold: #4a3200;
-  --envelope-olive-rgb: 99, 104, 82;
-  --envelope-olive-dark-rgb: 79, 84, 64;
-  --envelope-olive-light-rgb: 123, 128, 103;
-  --intro-duration: 4.2s;
-  --intro-delay: 0s;
-  --intro-ease: cubic-bezier(0.2, 0, 0.2, 1);
   --site-header-height: 0px;
   --emboss-pattern: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='260'%20height='260'%20viewBox='0%200%20260%20260'%3E%3Cg%20fill='none'%20stroke='%23ffffff'%20stroke-opacity='0.32'%20stroke-width='1.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='60'%20cy='62'%20r='5'/%3E%3Cellipse%20cx='60'%20cy='48'%20rx='8'%20ry='4'/%3E%3Cellipse%20cx='60'%20cy='76'%20rx='8'%20ry='4'/%3E%3Cellipse%20cx='46'%20cy='62'%20rx='4'%20ry='8'/%3E%3Cellipse%20cx='74'%20cy='62'%20rx='4'%20ry='8'/%3E%3Cpath%20d='M60%2086c0%2010-6%2018-16%2026'/%3E%3Cpath%20d='M60%2086c0%2010%206%2018%2016%2026'/%3E%3Ccircle%20cx='178'%20cy='70'%20r='5'/%3E%3Cellipse%20cx='178'%20cy='56'%20rx='8'%20ry='4'/%3E%3Cellipse%20cx='178'%20cy='84'%20rx='8'%20ry='4'/%3E%3Cellipse%20cx='164'%20cy='70'%20rx='4'%20ry='8'/%3E%3Cellipse%20cx='192'%20cy='70'%20rx='4'%20ry='8'/%3E%3Cpath%20d='M178%2094c0%2010-6%2018-16%2026'/%3E%3Cpath%20d='M178%2094c0%2010%206%2018%2016%2026'/%3E%3Cpath%20d='M120%20170c14-12%2032-12%2046%200'/%3E%3Cpath%20d='M120%20170c8%2014%2026%2024%2046%200'/%3E%3Cpath%20d='M134%20188c-8%2012-18%2020-30%2026'/%3E%3Cpath%20d='M152%20188c8%2012%2018%2020%2030%2026'/%3E%3C/g%3E%3C/svg%3E");
 }
@@ -129,10 +117,6 @@ body {
   font-weight: 400;
   width: 100%;
   overflow-x: clip;
-}
-
-body.intro-lock {
-  overflow: hidden;
 }
 
 h1,
@@ -338,442 +322,11 @@ button {
 }
 
 main {
-  flex: 1;
-}
-
-.intro-envelope {
-  --envelope-height: 120vh;
-  --envelope-width: calc(120vh * 1.6);
-  --seal-size: clamp(150px, 20vw, 200px);
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background: transparent;
-  opacity: 1;
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.envelope-wrapper {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.intro-envelope:not(.is-animated) {
-  cursor: pointer;
-}
-
-.intro-envelope.is-animated {
-  animation: intro-fade var(--intro-duration) var(--intro-ease) forwards;
-  animation-delay: var(--intro-delay);
-}
-
-.intro-envelope.is-hidden {
-  display: none;
-}
-
-.page {
-  transform-origin: 50% 50%;
-}
-
-body.intro-active .page {
-  transform: translateY(24px) scale(0.78);
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.22);
-}
-
-body.intro-animating .page {
-  animation: page-zoom var(--intro-duration) var(--intro-ease) forwards;
-}
-
-.envelope {
+  flex: 1 0 auto;
   position: relative;
-  width: var(--envelope-width);
-  height: var(--envelope-height);
-  border-radius: 0;
   overflow: hidden;
-  perspective: 1200px;
+  overflow: clip;
   isolation: isolate;
-  transform: scale(1);
-  transform-origin: 50% 40%;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-.envelope-base {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(160deg,
-      rgba(var(--envelope-olive-light-rgb), 0.9),
-      rgba(var(--envelope-olive-dark-rgb), 0.95));
-  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35);
-  clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
-}
-
-.envelope-base::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("floral_pattern.jpg");
-  background-size: 400px;
-  background-repeat: repeat;
-  filter: blur(3px) brightness(0.85);
-  opacity: 0.3;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-
-.envelope-base::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("floral_pattern.jpg");
-  background-size: 400px;
-  background-repeat: repeat;
-  filter: brightness(0.7);
-  opacity: 0.6;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-
-.envelope-flap--bottom::after,
-.envelope-flap--left::after,
-.envelope-flap--right::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("floral_pattern.jpg");
-  background-size: 400px;
-  background-repeat: repeat;
-  filter: brightness(0.7);
-  opacity: 0.5;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-
-.envelope-flap--bottom::after {
-  clip-path: polygon(0 100%, 100% 100%, 50% 48%);
-}
-
-.envelope-flap--left::after {
-  clip-path: polygon(0 0, 52% 50%, 0 100%);
-}
-
-.envelope-flap--right::after {
-  clip-path: polygon(100% 0, 48% 50%, 100% 100%);
-}
-
-.envelope-texture {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle at 18% 26%, rgba(255, 255, 255, 0.24), transparent 42%),
-    radial-gradient(circle at 74% 30%, rgba(255, 255, 255, 0.16), transparent 45%);
-  opacity: 0.08;
-  pointer-events: none;
-}
-
-.envelope-invite {
-  position: absolute;
-  left: 50%;
-  top: 75%;
-  transform: translateX(-50%);
-  font-family: var(--font-script);
-  font-size: clamp(22px, 3.5vw, 38px);
-  letter-spacing: 1px;
-  color: rgba(255, 255, 255, 0.55);
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
-  z-index: 3;
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-.envelope-flap {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(145deg,
-      rgba(var(--envelope-olive-light-rgb), 0.94) 0%,
-      rgba(var(--envelope-olive-rgb), 0.92) 40%,
-      rgba(var(--envelope-olive-dark-rgb), 0.98) 100%);
-  backface-visibility: hidden;
-  transform-style: preserve-3d;
-}
-
-.envelope-flap--left {
-  clip-path: polygon(0 0, 52% 50%, 0 100%);
-  z-index: 2;
-}
-
-.envelope-flap--left::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("floral_pattern.jpg");
-  background-size: 400px;
-  background-repeat: repeat;
-  filter: blur(3px) brightness(0.85);
-  opacity: 0.25;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  clip-path: polygon(0 0, 52% 50%, 0 100%);
-}
-
-.envelope-flap--right {
-  clip-path: polygon(100% 0, 48% 50%, 100% 100%);
-  z-index: 2;
-}
-
-.envelope-flap--right::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("floral_pattern.jpg");
-  background-size: 400px;
-  background-repeat: repeat;
-  filter: blur(3px) brightness(0.85);
-  opacity: 0.25;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  clip-path: polygon(100% 0, 48% 50%, 100% 100%);
-}
-
-.envelope-flap--bottom {
-  clip-path: polygon(0 100%, 100% 100%, 50% 48%);
-  z-index: 1;
-  background: linear-gradient(25deg,
-      rgba(75, 80, 62, 0.96) 0%,
-      rgba(91, 96, 74, 0.94) 30%,
-      rgba(67, 72, 54, 0.98) 100%);
-  box-shadow: inset -2px -2px 6px rgba(0, 0, 0, 0.15),
-    inset 1px 1px 4px rgba(255, 255, 255, 0.06);
-}
-
-.envelope-flap--bottom::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("floral_pattern.jpg");
-  background-size: 400px;
-  background-repeat: repeat;
-  filter: blur(3px) brightness(0.85);
-  opacity: 0.25;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  clip-path: polygon(0 100%, 100% 100%, 50% 48%);
-}
-
-.envelope-flap--top {
-  z-index: 4;
-  transform-origin: top center;
-  transform: rotateX(0deg);
-  background: none;
-  box-shadow: none;
-  backface-visibility: hidden;
-  transform-style: preserve-3d;
-}
-
-.envelope-flap--top::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  clip-path: polygon(0 0, 100% 0, 50% 60%);
-  background: linear-gradient(160deg,
-      var(--envelope-olive-light),
-      var(--envelope-olive),
-      var(--envelope-olive-dark)),
-    url("floral_pattern.jpg");
-  background-size: cover, 400px;
-  background-blend-mode: normal, multiply;
-  filter: brightness(0.85);
-  backface-visibility: hidden;
-  z-index: 1;
-}
-
-.envelope-flap--top::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  clip-path: polygon(0 0, 100% 0, 50% 60%);
-  background: linear-gradient(180deg, var(--envelope-olive-light), var(--envelope-olive-dark)),
-    url("floral_pattern.jpg");
-  background-size: cover, 400px;
-  background-blend-mode: normal, multiply;
-  filter: brightness(0.7);
-  transform: rotateX(180deg);
-  backface-visibility: hidden;
-  z-index: 1;
-  box-shadow: inset -2px -2px 8px rgba(0, 0, 0, 0.2),
-    inset 1px 1px 6px rgba(255, 255, 255, 0.08);
-}
-
-.intro-envelope.is-animated .envelope-flap--top {
-  animation: envelope-open var(--intro-duration) var(--intro-ease) forwards;
-}
-
-.intro-envelope.is-animated .envelope {
-  animation: envelope-zoom var(--intro-duration) var(--intro-ease) forwards;
-  animation-delay: calc(var(--intro-duration) * 0.22);
-}
-
-.intro-envelope.is-animated .envelope-base {
-  animation: envelope-base-drop var(--intro-duration) var(--intro-ease) forwards;
-}
-
-.wax-seal {
-  position: absolute;
-  left: 50%;
-  top: 40%;
-  width: var(--seal-size);
-  height: var(--seal-size);
-  transform: translate(-50%, 30%) translateZ(2px);
-  background: url("images/envelope/golden-seal.png") center / contain no-repeat;
-  z-index: 6;
-  filter: saturate(1.06) contrast(1.04) drop-shadow(0 14px 18px rgba(0, 0, 0, 0.38));
-  pointer-events: none;
-}
-
-.wax-seal::before {
-  content: none;
-}
-
-.wax-seal::after {
-  content: "";
-  position: absolute;
-  inset: 6%;
-  border-radius: 50%;
-  background-image:
-    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.9) 0, rgba(255, 255, 255, 0) 32%),
-    radial-gradient(circle at 68% 18%, rgba(255, 223, 150, 0.6) 0, rgba(255, 223, 150, 0) 40%),
-    radial-gradient(circle at 40% 65%, rgba(255, 255, 255, 0.55) 0, rgba(255, 255, 255, 0) 30%),
-    radial-gradient(circle at 80% 70%, rgba(255, 233, 195, 0.6) 0, rgba(255, 233, 195, 0) 35%);
-  background-repeat: no-repeat;
-  mix-blend-mode: screen;
-  opacity: 0.18;
-  animation: seal-sparkle 3.4s ease-in-out infinite;
-  transform-origin: center;
-  z-index: 3;
-}
-
-.envelope-flap--top .wax-seal {
-  z-index: 3;
-}
-
-@keyframes seal-sparkle {
-  0% {
-    opacity: 0.16;
-    transform: scale(1);
-  }
-
-  20% {
-    opacity: 0.24;
-    transform: scale(1.01);
-  }
-
-  50% {
-    opacity: 0.16;
-    transform: scale(0.99);
-  }
-
-  80% {
-    opacity: 0.24;
-    transform: scale(1.01);
-  }
-
-  100% {
-    opacity: 0.16;
-    transform: scale(1);
-  }
-}
-
-@keyframes envelope-open {
-  0% {
-    transform: rotateX(0deg);
-  }
-
-  35% {
-    transform: rotateX(-115deg);
-  }
-
-  60% {
-    transform: rotateX(-145deg);
-  }
-
-  100% {
-    transform: rotateX(-155deg);
-  }
-}
-
-@keyframes intro-fade {
-  0% {
-    opacity: 1;
-  }
-
-  70% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes envelope-zoom {
-  0% {
-    transform: translate3d(0%, 0%, 0%) scale(1);
-  }
-
-  22% {
-    transform: translate3d(0%, 0%, 0%) scale(1);
-  }
-
-  100% {
-    transform: translate3d(var(--intro-pan-x, 0%), var(--intro-pan-y, 0%), 0) scale(2.8);
-  }
-}
-
-@keyframes page-zoom {
-  0% {
-    transform: scale(0.78);
-    border-radius: 24px;
-    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.22);
-  }
-
-  22% {
-    transform: scale(0.78);
-    border-radius: 24px;
-    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.22);
-  }
-
-  100% {
-    transform: scale(1);
-    border-radius: 0;
-    box-shadow: none;
-  }
-}
-
-@keyframes envelope-base-drop {
-
-  0%,
-  22% {
-    transform: translateY(0);
-  }
-
-  100% {
-    transform: translateY(18vh);
-  }
-}
-
-@media (max-width: 768px) {
-  .intro-envelope {
-    --seal-size: clamp(120px, 22vw, 150px);
-  }
 }
 
 .section {
@@ -782,30 +335,9 @@ body.intro-animating .page {
   padding: 40px 16px 120px;
 }
 
-.intro-reset-btn {
-  position: fixed;
-  right: 14px;
-  bottom: 14px;
-  z-index: 1200;
-  border: 1px solid rgba(15, 55, 85, 0.3);
-  background: rgba(255, 255, 255, 0.92);
-  color: #0f3755;
-  font-family: var(--font-serif);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 8px 11px;
-  border-radius: 6px;
-  cursor: pointer;
-  backdrop-filter: blur(2px);
-}
-
-.intro-reset-btn:hover {
-  background: rgba(255, 255, 255, 0.98);
-}
-
 .section.is-active {
-  display: block;
+  display: grid;
+  grid-template-areas: "stack";
   animation: fadeIn 0.25s ease;
 }
 
@@ -1164,6 +696,7 @@ body.intro-animating .page {
 }
 
 .section-content {
+  grid-area: stack;
   position: relative;
   z-index: 2;
   max-width: 1020px;
@@ -1297,6 +830,7 @@ body.intro-animating .page {
 }
 
 .decor-layer {
+  grid-area: stack;
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -1351,6 +885,27 @@ body.intro-animating .page {
   transform: translateX(30%);
 }
 
+/* Non-home sections have no hero marquee, so anchor florals at the section top. */
+.section:not(#section-home) .decor-top-left {
+  top: 0;
+}
+
+.section:not(#section-home) .decor-top-right {
+  top: 170px;
+}
+
+.section:not(#section-home) .decor-mid-left {
+  top: 620px;
+}
+
+.section:not(#section-home) .decor-mid-right {
+  top: 820px;
+}
+
+.section:not(#section-home) .decor-bottom-right {
+  top: 1000px;
+}
+
 @media (max-width: 768px) {
   :root {
     --hero-height: clamp(300px, 60vh, 520px);
@@ -1380,6 +935,22 @@ body.intro-animating .page {
     top: calc(var(--hero-height) + 480px);
     right: 0;
     width: min(28vw, 154px);
+  }
+
+  .section:not(#section-home) .decor-top-left {
+    top: 0;
+  }
+
+  .section:not(#section-home) .decor-top-right {
+    top: 112px;
+  }
+
+  .section:not(#section-home) .decor-mid-left {
+    top: 320px;
+  }
+
+  .section:not(#section-home) .decor-mid-right {
+    top: 480px;
   }
 
   .hero-monogram {
@@ -1637,6 +1208,10 @@ textarea {
   text-align: center;
   padding: 40px 16px 60px;
   font-family: var(--font-sans);
+  position: relative;
+  z-index: 10;
+  margin-top: auto;
+  flex-shrink: 0;
 }
 
 .site-footer .footer-title {
