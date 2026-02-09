@@ -194,10 +194,32 @@
     }
   }
 
+  const rootStyle = document.documentElement.style;
+  const siteHeader = document.querySelector(".site-header");
+  const syncViewportLayoutVars = () => {
+    const headerHeight = siteHeader ? siteHeader.getBoundingClientRect().height : 0;
+    rootStyle.setProperty("--site-header-height", `${Math.max(0, headerHeight)}px`);
+  };
+
+  syncViewportLayoutVars();
+  window.addEventListener(
+    "resize",
+    () => {
+      window.requestAnimationFrame(syncViewportLayoutVars);
+    },
+    { passive: true }
+  );
+  window.addEventListener("load", syncViewportLayoutVars);
+  if (siteHeader && "ResizeObserver" in window) {
+    const headerObserver = new ResizeObserver(syncViewportLayoutVars);
+    headerObserver.observe(siteHeader);
+  }
+
   const initializeHighlightSeries = (highlightRoot) => {
     if (!highlightRoot) {
       return;
     }
+    const homeSection = highlightRoot.closest('[data-section="home"]');
     const displayImage = highlightRoot.querySelector("[data-highlight-image-display]");
     const imageFrame = highlightRoot.querySelector("[data-highlight-image-frame]");
     const mapFrame = highlightRoot.querySelector("[data-highlight-map-frame]");
@@ -213,28 +235,70 @@
       return;
     }
 
-    let currentIndex = 0;
-    let accumulatedDelta = 0;
-    const SCROLL_THRESHOLD = 100; // Pixels of scroll needed to change slide
+    let currentIndex = -1;
+    let interactionProgress = 0;
+    const SCROLL_THRESHOLD = 130; // 30% slower than the original 100px threshold
+    const ZOOM_STAGE_SIZE = 1;
+    const CONTENT_STAGE_SIZE = Math.max(1, navItems.length - 1);
+    const MAX_PROGRESS = ZOOM_STAGE_SIZE + CONTENT_STAGE_SIZE + ZOOM_STAGE_SIZE;
 
-    const setActiveItem = (index, direction = 0) => {
-      if (index < 0 || index >= navItems.length) return;
-      if (index === currentIndex) return;
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-      const prevIndex = currentIndex;
+    navItems.forEach((navItem) => {
+      const label = navItem.textContent.trim();
+      navItem.dataset.dotLabel = label;
+      navItem.setAttribute("aria-label", label);
+      navItem.textContent = "";
+
+      const labelSpan = document.createElement("span");
+      labelSpan.className = "highlight-series-nav-text";
+      labelSpan.textContent = label;
+
+      const dotSpan = document.createElement("span");
+      dotSpan.className = "highlight-series-nav-dot";
+      dotSpan.setAttribute("aria-hidden", "true");
+
+      navItem.append(labelSpan, dotSpan);
+    });
+
+    const normalizeWheelDelta = (event) => {
+      let { deltaY } = event;
+      if (event.deltaMode === 1) {
+        deltaY *= 16;
+      } else if (event.deltaMode === 2) {
+        deltaY *= window.innerHeight || 800;
+      }
+      return deltaY;
+    };
+
+    const updateDotMotion = (virtualIndex) => {
+      navItems.forEach((navItem, i) => {
+        const proximity = Math.max(0, 1 - Math.abs(i - virtualIndex));
+        const scale = 0.84 + proximity * 0.32;
+        const opacity = 0.42 + proximity * 0.58;
+        navItem.style.setProperty("--nav-proximity", proximity.toFixed(3));
+        navItem.style.transform = `scale(${scale})`;
+        navItem.style.opacity = opacity.toFixed(3);
+      });
+    };
+
+    const setActiveItem = (index) => {
+      if (index < 0 || index >= navItems.length) {
+        return;
+      }
+
+      if (index === currentIndex) {
+        navItems.forEach((navItem, i) => {
+          navItem.classList.toggle("is-active", i === index);
+        });
+        return;
+      }
+
       currentIndex = index;
       const item = navItems[index];
 
-      // Update nav active states with animation
       navItems.forEach((navItem, i) => {
-        const wasActive = navItem.classList.contains("is-active");
         navItem.classList.toggle("is-active", i === index);
-
-        // Add animation class for transition
-        if (i === index && !wasActive) {
-          navItem.classList.add("is-animating");
-          setTimeout(() => navItem.classList.remove("is-animating"), 300);
-        }
       });
 
       // Check content type (image or map)
@@ -304,61 +368,73 @@
       }
     };
 
-    // Check if component is in the center of viewport
-    const isInCenterZone = () => {
+    const applyInteractionProgress = (progress) => {
+      interactionProgress = clamp(progress, 0, MAX_PROGRESS);
+
+      const contentStart = ZOOM_STAGE_SIZE;
+      const contentEnd = ZOOM_STAGE_SIZE + CONTENT_STAGE_SIZE;
+      let zoomProgress = 0;
+      let virtualIndex = 0;
+
+      if (interactionProgress <= contentStart) {
+        zoomProgress = interactionProgress / ZOOM_STAGE_SIZE;
+        virtualIndex = 0;
+      } else if (interactionProgress <= contentEnd) {
+        zoomProgress = 1;
+        const contentProgress = (interactionProgress - contentStart) / CONTENT_STAGE_SIZE;
+        virtualIndex = contentProgress * (navItems.length - 1);
+      } else {
+        zoomProgress = 1 - ((interactionProgress - contentEnd) / ZOOM_STAGE_SIZE);
+        virtualIndex = navItems.length - 1;
+      }
+
+      zoomProgress = clamp(zoomProgress, 0, 1);
+      highlightRoot.style.setProperty("--highlight-zoom", zoomProgress.toFixed(4));
+      if (homeSection) {
+        homeSection.style.setProperty("--home-highlight-zoom", zoomProgress.toFixed(4));
+      }
+      updateDotMotion(virtualIndex);
+      setActiveItem(Math.round(virtualIndex));
+    };
+
+    // Check if component center is close enough to viewport center.
+    const isCenteredInViewport = () => {
       const rect = highlightRoot.getBoundingClientRect();
       const viewportHeight = window.innerHeight;
-      const centerZoneTop = viewportHeight * 0.15;
-      const centerZoneBottom = viewportHeight * 0.85;
-
-      // Component is in center zone if a significant portion is visible
-      const componentTop = rect.top;
-      const componentBottom = rect.bottom;
-
-      // Check if component overlaps with the center zone
-      return componentTop < centerZoneBottom && componentBottom > centerZoneTop;
+      const viewportCenter = viewportHeight / 2;
+      const componentCenter = rect.top + rect.height / 2;
+      const tolerance = viewportHeight * 0.08;
+      return Math.abs(componentCenter - viewportCenter) <= tolerance;
     };
 
-    // Handle wheel events on window - capture when component is in center
+    // Handle wheel events on window - capture only when centered.
     const handleWheel = (e) => {
-      if (!isInCenterZone()) {
-        accumulatedDelta = 0;
+      if (e.ctrlKey) {
+        return;
+      }
+
+      const deltaY = normalizeWheelDelta(e);
+
+      if (!isCenteredInViewport()) {
         return; // Let page scroll normally
       }
 
-      const atFirstSlide = currentIndex === 0;
-      const atLastSlide = currentIndex === navItems.length - 1;
-
-      // If scrolling up at first slide or down at last slide, release capture
-      if ((e.deltaY < 0 && atFirstSlide) || (e.deltaY > 0 && atLastSlide)) {
-        accumulatedDelta = 0;
-        return; // Let page scroll normally
+      const atTopBoundary = interactionProgress <= 0.0001;
+      const atBottomBoundary = interactionProgress >= MAX_PROGRESS - 0.0001;
+      if ((deltaY < 0 && atTopBoundary) || (deltaY > 0 && atBottomBoundary)) {
+        return;
       }
 
-      // Capture the scroll
       e.preventDefault();
-
-      // Accumulate scroll delta
-      accumulatedDelta += e.deltaY;
-
-      // Check if we've accumulated enough to change slide
-      if (Math.abs(accumulatedDelta) >= SCROLL_THRESHOLD) {
-        const direction = accumulatedDelta > 0 ? 1 : -1;
-        if (accumulatedDelta > 0 && currentIndex < navItems.length - 1) {
-          setActiveItem(currentIndex + 1, direction);
-        } else if (accumulatedDelta < 0 && currentIndex > 0) {
-          setActiveItem(currentIndex - 1, direction);
-        }
-        accumulatedDelta = 0;
-      }
+      const deltaProgress = deltaY / SCROLL_THRESHOLD;
+      applyInteractionProgress(interactionProgress + deltaProgress);
     };
 
-    // Click navigation
+    // Click navigation dots: jump into expanded state for that item.
     navItems.forEach((navItem, index) => {
       navItem.addEventListener("click", () => {
-        const direction = index > currentIndex ? 1 : -1;
-        setActiveItem(index, direction);
-        accumulatedDelta = 0;
+        const contentProgress = ZOOM_STAGE_SIZE + ((index / Math.max(1, navItems.length - 1)) * CONTENT_STAGE_SIZE);
+        applyInteractionProgress(contentProgress);
       });
     });
 
@@ -374,12 +450,12 @@
       });
     }
 
-    // Add wheel listener to WINDOW so it captures when component is centered, not just when hovering
+    // Listen on window to capture once section reaches center.
     window.addEventListener("wheel", handleWheel, { passive: false });
+    window.addEventListener("resize", () => applyInteractionProgress(interactionProgress), { passive: true });
 
-    // Initialize first item (force update by setting currentIndex to -1 first)
-    currentIndex = -1;
-    setActiveItem(0);
+    // Start collapsed.
+    applyInteractionProgress(0);
   };
 
   const highlightRoot = document.querySelector("[data-highlight-root]");
@@ -478,6 +554,7 @@
   }
 
   const intro = document.querySelector("[data-intro]");
+  const introResetBtn = document.querySelector("[data-intro-reset]");
   if (intro) {
     const monogram = document.querySelector(".hero-monogram");
     const root = document.documentElement;
@@ -566,6 +643,19 @@
           event.preventDefault();
           startIntro();
         }
+      });
+    }
+
+    if (introResetBtn) {
+      introResetBtn.addEventListener("click", () => {
+        if (hasLocalStorage) {
+          try {
+            window.localStorage.removeItem(storageKey);
+          } catch (error) {
+            // ignore
+          }
+        }
+        window.location.reload();
       });
     }
   }
