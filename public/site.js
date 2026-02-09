@@ -397,25 +397,26 @@
       setActiveItem(Math.round(virtualIndex));
     };
 
-    // Check if component center is close enough to viewport center.
-    const isCenteredInViewport = () => {
+    // Start interaction once the full component is visible in the viewport.
+    const isFullyInViewport = () => {
       const rect = highlightRoot.getBoundingClientRect();
-      const viewportHeight = window.innerHeight;
-      const viewportCenter = viewportHeight / 2;
-      const componentCenter = rect.top + rect.height / 2;
-      const tolerance = viewportHeight * 0.08;
-      return Math.abs(componentCenter - viewportCenter) <= tolerance;
+      const topBoundary = siteHeader ? siteHeader.getBoundingClientRect().bottom : 0;
+      return rect.top >= topBoundary && rect.bottom <= window.innerHeight;
     };
 
-    // Handle wheel events on window - capture only when centered.
+    // Handle wheel events on window:
+    // - zoom phases move with normal page scroll
+    // - content phase captures scroll and drives dot progression
     const handleWheel = (e) => {
       if (e.ctrlKey) {
         return;
       }
 
       const deltaY = normalizeWheelDelta(e);
+      const contentStart = ZOOM_STAGE_SIZE;
+      const contentEnd = ZOOM_STAGE_SIZE + CONTENT_STAGE_SIZE;
 
-      if (!isCenteredInViewport()) {
+      if (!isFullyInViewport()) {
         return; // Let page scroll normally
       }
 
@@ -425,9 +426,19 @@
         return;
       }
 
-      e.preventDefault();
+      const previousProgress = interactionProgress;
       const deltaProgress = deltaY / SCROLL_THRESHOLD;
-      applyInteractionProgress(interactionProgress + deltaProgress);
+      const nextProgress = clamp(previousProgress + deltaProgress, 0, MAX_PROGRESS);
+
+      // Capture only inside the content band. Crossing into/out of zoom bands
+      // intentionally allows native page scroll to continue.
+      const wasInsideContentBand = previousProgress >= contentStart && previousProgress <= contentEnd;
+      const staysInsideContentBand = nextProgress >= contentStart && nextProgress <= contentEnd;
+      if (wasInsideContentBand && staysInsideContentBand) {
+        e.preventDefault();
+      }
+
+      applyInteractionProgress(nextProgress);
     };
 
     // Click navigation dots: jump into expanded state for that item.
@@ -450,7 +461,7 @@
       });
     }
 
-    // Listen on window to capture once section reaches center.
+    // Listen on window to capture once section is fully visible.
     window.addEventListener("wheel", handleWheel, { passive: false });
     window.addEventListener("resize", () => applyInteractionProgress(interactionProgress), { passive: true });
 

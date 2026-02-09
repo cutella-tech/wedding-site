@@ -115,6 +115,11 @@
   box-sizing: border-box;
 }
 
+html {
+  width: 100%;
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   background: var(--background);
@@ -122,6 +127,8 @@ body {
   font-family: var(--font-serif);
   line-height: 1.6;
   font-weight: 400;
+  width: 100%;
+  overflow-x: clip;
 }
 
 body.intro-lock {
@@ -829,7 +836,7 @@ body.intro-animating .page {
   align-items: stretch;
   min-height: 100%;
   height: 100%;
-  transform: scale(calc(0.616 + var(--highlight-zoom) * 0.384));
+  transform: scale(calc(0.616 + var(--highlight-zoom) * 0.284));
   opacity: calc(0.42 + var(--highlight-zoom) * 0.58);
   transform-origin: center center;
 }
@@ -919,7 +926,8 @@ body.intro-animating .page {
 .highlight-series-content-col {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 1rem;
   min-height: 14rem;
   height: 100%;
   padding-top: 8px;
@@ -951,17 +959,17 @@ body.intro-animating .page {
 .highlight-series-venue {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 8px;
+  gap: 0.65rem;
+  margin-top: 0.6rem;
 }
 
 .highlight-series-venue-icon {
-  font-size: 18px;
+  font-size: clamp(1.1rem, 1.6vw, 1.45rem);
   line-height: 1;
 }
 
 .highlight-series-venue-name {
-  font-size: clamp(0.72rem, 0.95vw, 0.84rem);
+  font-size: clamp(0.95rem, 1.25vw, 1.2rem);
   color: var(--muted);
   letter-spacing: 0.02em;
 }
@@ -983,7 +991,7 @@ body.intro-animating .page {
   text-transform: uppercase;
   cursor: pointer;
   transition: all 0.25s ease;
-  margin-top: auto;
+  margin-top: 0.4rem;
   align-self: flex-start;
   font-family: var(--font-serif);
 }
@@ -1247,19 +1255,9 @@ body.intro-animating .page {
     opacity: 1;
   }
 
-  35% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-
   80% {
     stroke-dashoffset: 0;
     opacity: 1;
-  }
-
-  81% {
-    stroke-dashoffset: 3200;
-    opacity: 0;
   }
 
   100% {
@@ -1307,9 +1305,8 @@ body.intro-animating .page {
 
 #section-home .decor-layer {
   opacity: calc(1 - (var(--home-highlight-zoom) * 0.92));
-  transform: scale(calc(1 + (var(--home-highlight-zoom) * 0.16)));
-  transform-origin: center 35%;
-  will-change: transform, opacity;
+  transform: none;
+  will-change: opacity;
 }
 
 .decor {
@@ -1322,35 +1319,35 @@ body.intro-animating .page {
 .decor-top-left {
   top: calc(var(--hero-height));
   left: 0;
-  width: min(46vw, 520px);
+  width: min(32.2vw, 364px);
   transform: translateX(-50%);
 }
 
 .decor-top-right {
   top: calc(var(--hero-height) + 220px);
   right: 0;
-  width: min(38vw, 480px);
+  width: min(26.6vw, 336px);
   transform: translateX(50%);
 }
 
 .decor-mid-left {
   top: calc(var(--hero-height) + 620px);
   left: 0;
-  width: min(45vw, 560px);
+  width: min(31.5vw, 392px);
   transform: translateX(-50%);
 }
 
 .decor-mid-right {
   top: calc(var(--hero-height) + 820px);
   right: 0;
-  width: min(34vw, 360px);
+  width: min(23.8vw, 252px);
   transform: translateX(50%);
 }
 
 .decor-bottom-right {
   top: calc(var(--hero-height) + 1000px);
   right: 0;
-  width: min(34vw, 360px);
+  width: min(23.8vw, 252px);
   transform: translateX(30%);
 }
 
@@ -1364,25 +1361,25 @@ body.intro-animating .page {
   .decor-top-left {
     top: calc(var(--hero-height) + 20px);
     left: 0;
-    width: min(58vw, 280px);
+    width: min(40.6vw, 196px);
   }
 
   .decor-top-right {
     top: calc(var(--hero-height) + 140px);
     right: 0;
-    width: min(48vw, 260px);
+    width: min(33.6vw, 182px);
   }
 
   .decor-mid-left {
     top: calc(var(--hero-height) + 320px);
     left: 0;
-    width: min(58vw, 300px);
+    width: min(40.6vw, 210px);
   }
 
   .decor-mid-right {
     top: calc(var(--hero-height) + 480px);
     right: 0;
-    width: min(40vw, 220px);
+    width: min(28vw, 154px);
   }
 
   .hero-monogram {
@@ -1512,6 +1509,33 @@ body.intro-animating .page {
   text-align: center;
   margin: 0 0 32px;
   color: var(--muted);
+}
+
+.gifts-note {
+  max-width: min(96vw, 980px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.gifts-note-heading {
+  font-family: var(--font-script);
+  font-size: clamp(36px, 6vw, 56px);
+  letter-spacing: 4px;
+  margin: 0 0 20px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.gifts-note-message {
+  max-width: min(92vw, 920px);
+  margin: 0 auto 18px;
+}
+
+.gifts-note-wreath {
+  display: block;
+  width: min(92vw, 920px);
+  margin: 34px auto 0;
+  height: auto;
 }
 
 .timeline {
