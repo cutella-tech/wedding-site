@@ -145,6 +145,12 @@
                     <span class="highlight-series-venue-icon" aria-hidden="true">📍</span>
                     <span class="highlight-series-venue-name" data-highlight-location-display>Palace gardens</span>
                   </div>
+                  <div class="highlight-series-dresscode" data-highlight-dresscode-container>
+                    <img class="highlight-series-dresscode-icon" src="images/icons/clothes-hanger.png" alt=""
+                      aria-hidden="true" />
+                    <span class="highlight-series-dresscode-name">Dress code: <span
+                        data-highlight-dresscode-display>Black Tie</span></span>
+                  </div>
                 </div>
                 <button class="highlight-series-cta" type="button" data-target="schedule"
                   data-highlight-cta-display>Full schedule</button>
@@ -155,12 +161,14 @@
                     data-highlight-image="images/venue/reception.jpg" data-highlight-heading="Ceremony details"
                     data-highlight-description="15:30 We kindly invite all guests to gather in the palace gardens.<br><br>16:00 Wedding ceremony"
                     data-highlight-location="Palace gardens" data-highlight-type="image"
+                    data-highlight-dress-code="Black Tie"
                     data-highlight-cta="Full schedule" data-highlight-cta-target="schedule"
                     data-highlight-show-location="true">Ceremony</button>
                   <button type="button" class="highlight-series-nav-link" data-highlight-item
                     data-highlight-image="images/venue/ceremony.jpg" data-highlight-heading="Reception details"
                     data-highlight-description="18:00 – 4:00 Dinner and celebration<br>An evening of fine food, heartfelt toasts and dancing late into the night."
                     data-highlight-location="Palace banquet halls" data-highlight-type="image"
+                    data-highlight-dress-code="Black Tie"
                     data-highlight-cta="Full schedule" data-highlight-cta-target="schedule"
                     data-highlight-show-location="true">Reception</button>
                   <button type="button" class="highlight-series-nav-link" data-highlight-item
@@ -170,7 +178,7 @@
                     data-highlight-cta-target="travel" data-highlight-show-location="false">Location details</button>
                   <button type="button" class="highlight-series-nav-link" data-highlight-item
                     data-highlight-image="images/venue/exterior.jpg" data-highlight-heading="Venue history"
-                    data-highlight-description="Built at the turn of the twentieth century as a family residence for the owners of the nearby Okocim brewery, Goetz Palace is a Baroque Revival landmark. After years of public use, it has been carefully restored and returned to its original purpose: bringing people together. We're honoured to celebrate our wedding here and to add our own chapter to its long history."
+                    data-highlight-description="Built at the turn of the twentieth century as a family residence for the owners of the nearby Okocim brewery, Goetz Palace is a Baroque Revival landmark. After years of public use during the post-war period, it has been carefully restored and returned to its original purpose: bringing people together. We're honoured to celebrate our wedding here and to add our own chapter to its long history."
                     data-highlight-location="" data-highlight-type="image" data-highlight-cta="View venue website"
                     data-highlight-cta-target="external:https://palacgoetz.pl/en/"
                     data-highlight-show-location="false">Venue history</button>
@@ -263,7 +271,7 @@
             <p class="invitation-message gifts-note-message">
               Your presence is truly the greatest gift, and we feel so lucky to have you celebrate with us on our
               special day. We genuinely do not expect gifts in any form, particularly given that so many of you will
-              be travelling far and wide.
+              be travelling.
             </p>
             <p class="invitation-message gifts-note-message">
               As we will be travelling shortly after the wedding, physical gifts, especially flowers, may be tricky to
@@ -288,15 +296,10 @@
         </div>
         <div class="section-content">
           <h2 class="section-title">Dresscode</h2>
-          <div class="card-grid">
-            <div class="card">
-              <h3>Bridesmaids</h3>
-              <p>Meet the amazing women who will stand by our side. Details coming soon.</p>
-            </div>
-            <div class="card">
-              <h3>Groomsmen</h3>
-              <p>Meet the wonderful men supporting Robert on our special day. Details coming soon.</p>
-            </div>
+          <div class="dresscode-moodboard card">
+            <h3>Moodboard</h3>
+            <img class="dresscode-moodboard-image" src="images/dresscode/moodboard_female.jpeg"
+              alt="Dress code moodboard with black tie outfit inspiration" loading="lazy" />
           </div>
         </div>
       </section>
@@ -311,19 +314,18 @@
         </div>
         <div class="section-content">
           <h2 class="section-title">Picture Gallery</h2>
-          <div class="gallery-grid">
-            <img src="images/couple-photos/image-0.jpg" alt="Gallery photo" loading="lazy" />
-            <img src="images/couple-photos/image-1.jpg" alt="Gallery photo" loading="lazy" />
-            <img src="images/couple-photos/image-2.jpg" alt="Gallery photo" loading="lazy" />
-            <img src="images/couple-photos/image-3.jpg" alt="Gallery photo" loading="lazy" />
-            <img src="images/couple-photos/image-4.jpg" alt="Gallery photo" loading="lazy" />
-            <img src="images/couple-photos/image-5.jpg" alt="Gallery photo" loading="lazy" />
-            <img src="images/couple-photos/image-6.jpg" alt="Gallery photo" loading="lazy" />
-            <img src="images/couple-photos/image-7.jpg" alt="Gallery photo" loading="lazy" />
-            <img src="images/couple-photos/image-8.jpg" alt="Gallery photo" loading="lazy" />
-            <img src="images/couple-photos/image-9.jpg" alt="Gallery photo" loading="lazy" />
-            <img src="images/couple-photos/image-10.jpg" alt="Gallery photo" loading="lazy" />
-            <img src="images/couple-photos/image-11.jpg" alt="Gallery photo" loading="lazy" />
+          <div class="gallery-placeholder" role="status" aria-live="polite">
+            <img class="gallery-placeholder-frame" src="images/gallery/error-lace-frame.png" alt="" aria-hidden="true"
+              loading="lazy" />
+            <div class="gallery-placeholder-content">
+              <h3 class="gallery-placeholder-title">Error! Pictures not found...</h3>
+              <p class="gallery-placeholder-subtitle">Just kidding!</p>
+              <p class="gallery-placeholder-message">
+                We can&rsquo;t wait to share the memories from our special day with you.
+                Once the celebrations are over, we&rsquo;ll be adding our favourite photos
+                from the wedding here.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -355,32 +357,131 @@
           <img class="decor decor-bottom-right" src="images/floral_05.png" alt="" />
         </div>
         <div class="section-content">
-          <h2 class="section-title">FAQs</h2>
-          <div class="card-grid">
-            <div class="card">
-              <h3>What is the dress code?</h3>
-              <p>Cocktail attire. Dress comfortably and celebrate with us.</p>
-            </div>
-            <div class="card">
-              <h3>Are kids welcome?</h3>
-              <p>No. Fuck your children</p>
-            </div>
-            <div class="card">
-              <h3>Can I bring a plus one?</h3>
-              <p>Please check your invitation for details.</p>
-            </div>
-            <div class="card">
-              <h3>Is there parking available?</h3>
-              <p>Free parking will be available at all venues. More details soon.</p>
-            </div>
-            <div class="card">
-              <h3>Dietary restrictions?</h3>
-              <p>Please let us know on your RSVP form and we will accommodate.</p>
-            </div>
-            <div class="card">
-              <h3>When is the RSVP deadline?</h3>
-              <p>Please RSVP by June 1, 2027.</p>
-            </div>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <details class="faq-item card">
+              <summary>What's the RSVP deadline?</summary>
+              <div class="faq-answer">
+                <p>
+                  We kindly ask you to RSVP by XYZ by clicking
+                  <button class="faq-inline-link" type="button" data-target="rsvp">here</button>. If you have any
+                  trouble, please reach out to us directly.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item card">
+              <summary>What time should I arrive?</summary>
+              <div class="faq-answer">
+                <p>
+                  The hotel check-in starts at 15:00. We kindly ask all guests to gather in the palace gardens at
+                  15:30. The ceremony will begin promptly at 16:00. Please view full schedule of events
+                  <button class="faq-inline-link" type="button" data-target="schedule">here</button>.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item card">
+              <summary>What is the timeline of events?</summary>
+              <div class="faq-answer">
+                <p>
+                  The main wedding events are wedding ceremony and reception on Saturday 21st as well as the wedding
+                  breakfast on Sunday 22nd. The festivities will begin at 15:30 on Saturday. Please view full schedule
+                  of events <button class="faq-inline-link" type="button" data-target="schedule">here</button>.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item card">
+              <summary>Will there be accommodation provided?</summary>
+              <div class="faq-answer">
+                <p>
+                  Yes, we are able to accommodate all of our guests at our wedding venue. Please note that the
+                  check-in time on Saturday (the day of the wedding) is at 15:00 and check out is at XYZ. The wedding
+                  breakfast will be provided on Sunday from X till Y.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item card">
+              <summary>Will there be transportation provided?</summary>
+              <div class="faq-answer">
+                <p>
+                  Once we understand how many of you need transportation from Krakow to our wedding venue, we will
+                  offer solutions for transportation. Please make sure to RSVP to let us know if you need
+                  transportation.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item card">
+              <summary>What's the dress code?</summary>
+              <div class="faq-answer">
+                <p>
+                  Our dress code is black tie. We invite you to choose the most glamorous attire in your wardrobe for
+                  this special occasion. For ladies, we suggest floor-length gowns or formal cocktail dresses, and for
+                  gentlemen we recommend tuxedos (our preferred option) or formal suits. You can find some outfit
+                  inspiration and recommendations
+                  <button class="faq-inline-link" type="button" data-target="wedding-party">here</button>.
+                </p>
+                <p>
+                  The wedding ceremony, weather permitting, will take place in the palace gardens, with the reception
+                  to follow indoors. We kindly encourage you to choose your shoes with this in mind.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item card">
+              <summary>Is there parking at the venue?</summary>
+              <div class="faq-answer">
+                <p>Yes, parking will be available for all guests at Goetz Palace.</p>
+              </div>
+            </details>
+
+            <details class="faq-item card">
+              <summary>Are kids welcome?</summary>
+              <div class="faq-answer">
+                <p>
+                  We most respectfully request an adults-only celebration. Thank you for arranging childcare so that
+                  you can relax and enjoy the evening with us. If helpful, we are happy to assist you in exploring
+                  local childcare options.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item card">
+              <summary>Can I bring a +1?</summary>
+              <div class="faq-answer">
+                <p>
+                  We are planning an intimate celebration in the company of those dearest to our hearts, and thus are
+                  unable to extend invitations beyond those expressly named. Unless previously agreed with us, we
+                  regret that we cannot accommodate additional guests. Your invitation has been addressed with great
+                  care to the specific guest or guests we have the honour of inviting.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item card">
+              <summary>Can you accommodate my dietary needs?</summary>
+              <div class="faq-answer">
+                <p>
+                  We shall do our utmost to accommodate your dietary preferences and requirements. Kindly share any
+                  allergies or special needs when you RSVP so that we may ensure your dining experience is both
+                  comfortable and delightful.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item card">
+              <summary>Whom should I contact if I have further questions?</summary>
+              <div class="faq-answer">
+                <p>
+                  Should any further questions arise, we would be most delighted to assist. You may contact Marta
+                  (Polish/English) at +48 573 780 036, Robert (German) at +49 176 206 636 67, or our wonderful wedding planner,
+                  Karolina, at +48 519 392 666 (Polish/English).
+                </p>
+              </div>
+            </details>
           </div>
         </div>
       </section>

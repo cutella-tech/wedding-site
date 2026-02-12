@@ -191,6 +191,113 @@
     headerObserver.observe(siteHeader);
   }
 
+  const createScrollCaptureManager = () => {
+    const controllers = new Set();
+    const DELTA_EPSILON = 0.5;
+
+    const normalizeWheelDelta = (event) => {
+      let { deltaY } = event;
+      if (event.deltaMode === 1) {
+        deltaY *= 16;
+      } else if (event.deltaMode === 2) {
+        deltaY *= window.innerHeight || 800;
+      }
+      return deltaY;
+    };
+
+    const getOrderedControllers = () =>
+      Array.from(controllers).sort((a, b) => (b.priority || 0) - (a.priority || 0));
+
+    const processDelta = (deltaY, originalEvent) => {
+      if (!Number.isFinite(deltaY) || Math.abs(deltaY) < DELTA_EPSILON) {
+        return false;
+      }
+
+      const controller = getOrderedControllers().find((candidate) => {
+        if (typeof candidate.isEnabled === "function" && !candidate.isEnabled()) {
+          return false;
+        }
+        return typeof candidate.shouldHandle === "function" && candidate.shouldHandle(deltaY);
+      });
+
+      if (!controller) {
+        return false;
+      }
+
+      const consumedDelta =
+        typeof controller.consume === "function" ? controller.consume(deltaY) : 0;
+      if (!Number.isFinite(consumedDelta) || Math.abs(consumedDelta) < DELTA_EPSILON) {
+        return false;
+      }
+
+      if (originalEvent && typeof originalEvent.preventDefault === "function") {
+        originalEvent.preventDefault();
+      }
+
+      const remainder = deltaY - consumedDelta;
+      if (Math.abs(remainder) >= DELTA_EPSILON) {
+        window.scrollBy({ top: remainder, behavior: "auto" });
+      }
+
+      return true;
+    };
+
+    window.addEventListener(
+      "wheel",
+      (event) => {
+        if (event.ctrlKey) {
+          return;
+        }
+        processDelta(normalizeWheelDelta(event), event);
+      },
+      { passive: false }
+    );
+
+    let lastTouchY = null;
+    window.addEventListener(
+      "touchstart",
+      (event) => {
+        if (event.touches.length !== 1) {
+          lastTouchY = null;
+          return;
+        }
+        lastTouchY = event.touches[0].clientY;
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "touchmove",
+      (event) => {
+        if (event.touches.length !== 1 || lastTouchY === null) {
+          return;
+        }
+        const currentY = event.touches[0].clientY;
+        const deltaY = lastTouchY - currentY;
+        processDelta(deltaY, event);
+        lastTouchY = currentY;
+      },
+      { passive: false }
+    );
+
+    const resetTouchState = () => {
+      lastTouchY = null;
+    };
+    window.addEventListener("touchend", resetTouchState, { passive: true });
+    window.addEventListener("touchcancel", resetTouchState, { passive: true });
+
+    return {
+      register(controller) {
+        controllers.add(controller);
+        return () => {
+          controllers.delete(controller);
+        };
+      },
+    };
+  };
+
+  const scrollCaptureManager = createScrollCaptureManager();
+
   const initializeHighlightSeries = (highlightRoot) => {
     if (!highlightRoot) {
       return;
@@ -203,6 +310,8 @@
     const descriptionDisplay = highlightRoot.querySelector("[data-highlight-description-display]");
     const locationDisplay = highlightRoot.querySelector("[data-highlight-location-display]");
     const venueContainer = highlightRoot.querySelector("[data-highlight-venue-container]");
+    const dressCodeContainer = highlightRoot.querySelector("[data-highlight-dresscode-container]");
+    const dressCodeDisplay = highlightRoot.querySelector("[data-highlight-dresscode-display]");
     const ctaButton = highlightRoot.querySelector("[data-highlight-cta-display]");
     const navContainer = highlightRoot.querySelector("[data-highlight-nav]");
     const navItems = navContainer ? Array.from(navContainer.querySelectorAll("[data-highlight-item]")) : [];
@@ -213,7 +322,8 @@
 
     let currentIndex = -1;
     let interactionProgress = 0;
-    const SCROLL_THRESHOLD = 130; // 30% slower than the original 100px threshold
+    const SCROLL_THRESHOLD = 260; // 50% as fast as the previous interaction speed
+    const PROGRESS_EPSILON = 0.0001;
     const ZOOM_STAGE_SIZE = 1;
     const CONTENT_STAGE_SIZE = Math.max(1, navItems.length - 1);
     const MAX_PROGRESS = ZOOM_STAGE_SIZE + CONTENT_STAGE_SIZE + ZOOM_STAGE_SIZE;
@@ -236,16 +346,6 @@
 
       navItem.append(labelSpan, dotSpan);
     });
-
-    const normalizeWheelDelta = (event) => {
-      let { deltaY } = event;
-      if (event.deltaMode === 1) {
-        deltaY *= 16;
-      } else if (event.deltaMode === 2) {
-        deltaY *= window.innerHeight || 800;
-      }
-      return deltaY;
-    };
 
     const updateDotMotion = (virtualIndex) => {
       navItems.forEach((navItem, i) => {
@@ -321,6 +421,16 @@
         }
       }
 
+      // Show/hide dress code row under the venue pin
+      if (dressCodeContainer) {
+        const dressCode = item.dataset.highlightDressCode || "";
+        const showDressCode = Boolean(dressCode && item.dataset.highlightShowLocation !== "false");
+        dressCodeContainer.classList.toggle("is-hidden", !showDressCode);
+        if (showDressCode && dressCodeDisplay) {
+          dressCodeDisplay.textContent = dressCode;
+        }
+      }
+
       // Update CTA button text and target
       if (ctaButton) {
         const ctaText = item.dataset.highlightCta;
@@ -373,49 +483,20 @@
       setActiveItem(Math.round(virtualIndex));
     };
 
+    const isHomeSectionActive = () => !homeSection || homeSection.classList.contains("is-active");
+
     // Start interaction once the full component is visible in the viewport.
     const isFullyInViewport = () => {
+      if (!isHomeSectionActive()) {
+        return false;
+      }
       const rect = highlightRoot.getBoundingClientRect();
       const topBoundary = siteHeader ? siteHeader.getBoundingClientRect().bottom : 0;
       return rect.top >= topBoundary && rect.bottom <= window.innerHeight;
     };
 
-    // Handle wheel events on window:
-    // - zoom phases move with normal page scroll
-    // - content phase captures scroll and drives dot progression
-    const handleWheel = (e) => {
-      if (e.ctrlKey) {
-        return;
-      }
-
-      const deltaY = normalizeWheelDelta(e);
-      const contentStart = ZOOM_STAGE_SIZE;
-      const contentEnd = ZOOM_STAGE_SIZE + CONTENT_STAGE_SIZE;
-
-      if (!isFullyInViewport()) {
-        return; // Let page scroll normally
-      }
-
-      const atTopBoundary = interactionProgress <= 0.0001;
-      const atBottomBoundary = interactionProgress >= MAX_PROGRESS - 0.0001;
-      if ((deltaY < 0 && atTopBoundary) || (deltaY > 0 && atBottomBoundary)) {
-        return;
-      }
-
-      const previousProgress = interactionProgress;
-      const deltaProgress = deltaY / SCROLL_THRESHOLD;
-      const nextProgress = clamp(previousProgress + deltaProgress, 0, MAX_PROGRESS);
-
-      // Capture only inside the content band. Crossing into/out of zoom bands
-      // intentionally allows native page scroll to continue.
-      const wasInsideContentBand = previousProgress >= contentStart && previousProgress <= contentEnd;
-      const staysInsideContentBand = nextProgress >= contentStart && nextProgress <= contentEnd;
-      if (wasInsideContentBand && staysInsideContentBand) {
-        e.preventDefault();
-      }
-
-      applyInteractionProgress(nextProgress);
-    };
+    const isInternallyScrolling = () =>
+      interactionProgress > PROGRESS_EPSILON && interactionProgress < MAX_PROGRESS - PROGRESS_EPSILON;
 
     // Click navigation dots: jump into expanded state for that item.
     navItems.forEach((navItem, index) => {
@@ -437,8 +518,38 @@
       });
     }
 
-    // Listen on window to capture once section is fully visible.
-    window.addEventListener("wheel", handleWheel, { passive: false });
+    // Register with the global scroll-capture manager so movement stays coherent
+    // even during large inertial swipes and across direction changes.
+    scrollCaptureManager.register({
+      priority: 100,
+      isEnabled: isHomeSectionActive,
+      shouldHandle: (deltaY) => {
+        if (deltaY === 0) {
+          return false;
+        }
+
+        if (isInternallyScrolling()) {
+          return true;
+        }
+
+        if (!isFullyInViewport()) {
+          return false;
+        }
+
+        if (deltaY > 0) {
+          return interactionProgress < MAX_PROGRESS - PROGRESS_EPSILON;
+        }
+
+        return interactionProgress > PROGRESS_EPSILON;
+      },
+      consume: (deltaY) => {
+        const previousProgress = interactionProgress;
+        const nextProgress = clamp(previousProgress + (deltaY / SCROLL_THRESHOLD), 0, MAX_PROGRESS);
+        applyInteractionProgress(nextProgress);
+        return (nextProgress - previousProgress) * SCROLL_THRESHOLD;
+      },
+    });
+
     window.addEventListener("resize", () => applyInteractionProgress(interactionProgress), { passive: true });
 
     // Start collapsed.
@@ -457,6 +568,37 @@
   const navLinks = Array.from(document.querySelectorAll("[data-nav]"));
   const triggers = Array.from(document.querySelectorAll("[data-target]"));
   const sectionMap = new Map(sections.map((section) => [section.dataset.section, section]));
+
+  const animateSectionTitle = (section) => {
+    if (!section) {
+      return;
+    }
+
+    const title = section.querySelector(".section-title, .gifts-note-heading");
+    if (!title) {
+      return;
+    }
+
+    const headingText = (title.textContent || "").trim();
+    const charCount = headingText.length;
+    const durationMs = Math.min(4000, Math.max(1000, charCount * 70));
+    title.style.setProperty("--write-duration", `${durationMs}ms`);
+
+    title.classList.add("write-once");
+    title.classList.remove("is-writing");
+    // Force style flush so animation starts when class is added below.
+    void title.offsetWidth;
+    title.classList.add("is-writing");
+
+    title.addEventListener(
+      "animationend",
+      () => {
+        title.classList.remove("is-writing");
+        title.style.clipPath = "inset(0 0 0 0)";
+      },
+      { once: true }
+    );
+  };
 
   const setActiveSection = (target, options = {}) => {
     const { updateHash = true, focus = true } = options;
@@ -487,6 +629,8 @@
       nextSection.focus({ preventScroll: true });
       window.scrollTo({ top: 0, behavior: "auto" });
     }
+
+    animateSectionTitle(nextSection);
   };
 
   triggers.forEach((trigger) => {
@@ -497,6 +641,26 @@
       }
       event.preventDefault();
       setActiveSection(target);
+    });
+  });
+
+  const faqItems = Array.from(document.querySelectorAll(".faq-item"));
+  faqItems.forEach((faqItem) => {
+    faqItem.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) {
+        return;
+      }
+
+      if (target.closest("summary")) {
+        return;
+      }
+
+      if (target.closest("button, a, input, select, textarea, label")) {
+        return;
+      }
+
+      faqItem.open = !faqItem.open;
     });
   });
 
