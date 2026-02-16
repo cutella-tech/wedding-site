@@ -34,8 +34,8 @@
           aria-current="page">Home</button>
         <button class="nav-link" type="button" data-nav data-target="schedule"
           aria-controls="section-schedule">Schedule</button>
-        <button class="nav-link" type="button" data-nav data-target="wedding-party"
-          aria-controls="section-wedding-party">Dresscode</button>
+        <button class="nav-link" type="button" data-nav data-target="dresscode"
+          aria-controls="section-dresscode">Dress code</button>
         <button class="nav-link" type="button" data-nav data-target="travel"
           aria-controls="section-travel">Travel</button>
         <button class="nav-link" type="button" data-nav data-target="registry"
@@ -267,7 +267,7 @@
         </div>
         <div class="section-content">
           <div class="gifts-note">
-            <h3 class="gifts-note-heading">A note on gifting</h3>
+            <h3 class="section-title">A note on gifting</h3>
             <p class="invitation-message gifts-note-message">
               Your presence is truly the greatest gift, and we feel so lucky to have you celebrate with us on our
               special day. We genuinely do not expect gifts in any form, particularly given that so many of you will
@@ -286,20 +286,46 @@
         </div>
       </section>
 
-      <section id="section-wedding-party" class="section" data-section="wedding-party" tabindex="-1">
-        <div class="decor-layer" aria-hidden="true">
-          <img class="decor decor-top-left" src="images/flower-decor-2.png" alt="" />
-          <img class="decor decor-top-right" src="images/flower-decor-1.png" alt="" />
-          <img class="decor decor-mid-left" src="images/flower-decor-3.png" alt="" />
-          <img class="decor decor-mid-right" src="images/flower-decor-4.png" alt="" />
-          <img class="decor decor-bottom-right" src="images/floral_05.png" alt="" />
-        </div>
-        <div class="section-content">
-          <h2 class="section-title">Dresscode</h2>
-          <div class="dresscode-moodboard card">
-            <h3>Moodboard</h3>
-            <img class="dresscode-moodboard-image" src="images/dresscode/moodboard_female.jpeg"
-              alt="Dress code moodboard with black tie outfit inspiration" loading="lazy" />
+      <section id="section-dresscode" class="section section-dresscode" data-section="dresscode" tabindex="-1">
+        <div class="section-content dresscode-content">
+          <div class="dresscode-hero">
+            <img class="dresscode-hero-image" src="images/dresscode_background.jpeg"
+              alt="Goetz Palace in an elegant monochrome style" loading="lazy" />
+            <div class="dresscode-hero-overlay" aria-hidden="true"></div>
+            <h2 class="section-title dresscode-title">Dress Code</h2>
+          </div>
+          <div class="dresscode-arc" role="group" aria-label="Dress code details">
+            <div class="dresscode-arc-content">
+              <p class="dresscode-subtitle">We can't wait to get dressed up with you!</p>
+              <div class="dresscode-layout">
+                <div class="dresscode-copy">
+                  <p class="dresscode-description">Our dress code is <strong>black tie</strong>. Think elegant evening style with a touch of celebration. We would love our guests to dress to impress.</p>
+                  <p class="dresscode-description">Ladies, this joyous occasion presents the perfect opportunity to bring out your most exquisite gowns - graceful, floor-length dresses that make you feel fabulous. For gentlemen, we would be delighted to see tuxedos or formal suits. A classic dark ensemble with a crisp shirt is always most becoming, though you are warmly encouraged to add your own flair.</p>
+                </div>
+              </div>
+              <figure class="dresscode-moodboard dresscode-moodboard-inline">
+                <div class="dresscode-moodboard-media">
+                  <img class="dresscode-moodboard-image" src="images/dresscode/moodboard_female.jpeg"
+                    alt="Mood board inspiration for ladies' black tie attire" loading="lazy" />
+                  <span class="dresscode-moodboard-tint" aria-hidden="true"></span>
+                </div>
+                <figcaption class="dresscode-moodboard-caption">Ladies</figcaption>
+              </figure>
+              <div class="dresscode-layout">
+                <div class="dresscode-copy">
+                  <p class="dresscode-description">While we gather for the ceremony at 16:00, we would be grateful if guests dress in black tie, as the festivities will unfold primarily into the evening.</p>
+                  <p class="dresscode-description">Please kindly note that, weather permitting, the ceremony will take place outside in the palace gardens, and we warmly invite you to dance the night away afterwards. We therefore most gently encourage you to consider comfort when choosing your footwear. To assist in your preparations, we have prepared mood boards to serve as inspiration for your attire. These are intended as a guide should you find yourself uncertain of what to wear, and not in any way as a constraint. We look forward to seeing your elegant interpretations.</p>
+                </div>
+              </div>
+              <figure class="dresscode-moodboard dresscode-moodboard-inline">
+                <div class="dresscode-moodboard-media">
+                  <img class="dresscode-moodboard-image" src="images/dresscode/moodboard_male.jpeg"
+                    alt="Mood board inspiration for gentlemen's black tie attire" loading="lazy" />
+                  <span class="dresscode-moodboard-tint" aria-hidden="true"></span>
+                </div>
+                <figcaption class="dresscode-moodboard-caption">Gentlemen</figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </section>
@@ -418,15 +444,14 @@
               <summary>What's the dress code?</summary>
               <div class="faq-answer">
                 <p>
-                  Our dress code is black tie. We invite you to choose the most glamorous attire in your wardrobe for
-                  this special occasion. For ladies, we suggest floor-length gowns or formal cocktail dresses, and for
-                  gentlemen we recommend tuxedos (our preferred option) or formal suits. You can find some outfit
-                  inspiration and recommendations
-                  <button class="faq-inline-link" type="button" data-target="wedding-party">here</button>.
+                  Our dress code is black tie, and we warmly encourage elegant eveningwear. Ladies may opt for graceful,
+                  floor-length gowns, while gentlemen are invited to wear tuxedos or formal dark suits. You can find
+                  outfit inspiration and recommendations
+                  <button class="faq-inline-link" type="button" data-target="dresscode">here</button>.
                 </p>
                 <p>
-                  The wedding ceremony, weather permitting, will take place in the palace gardens, with the reception
-                  to follow indoors. We kindly encourage you to choose your shoes with this in mind.
+                  Weather permitting, the ceremony will take place in the palace gardens before evening festivities
+                  continue. Please choose footwear with comfort in mind.
                 </p>
               </div>
             </details>

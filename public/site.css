@@ -1207,21 +1207,253 @@ main {
   font-size: var(--text-md);
 }
 
-.dresscode-moodboard {
-  max-width: min(96vw, 860px);
-  margin: 0 auto;
-  padding: 16px;
+.section-dresscode {
+  padding: 0 0 90px;
+  background: #fff;
 }
 
-.dresscode-moodboard h3 {
-  margin: 0 0 12px;
+.dresscode-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dresscode-hero {
+  position: relative;
+  width: 100vw;
+  margin: 0 calc(50% - 50vw);
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.dresscode-hero-image {
+  width: 100%;
+  height: clamp(560px, 82vh, 980px);
+  object-fit: cover;
+  filter: sepia(0.32) grayscale(0.35) contrast(1.05);
+}
+
+.dresscode-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.08) 0%,
+    rgba(0, 0, 0, 0.3) 58%,
+    rgba(0, 0, 0, 0.42) 100%
+  );
+}
+
+.dresscode-title {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(220px, 40vh, 400px);
+  transform: translateX(-50%);
+  width: 100%;
+  font-family: "Kuenstler Script", var(--font-script);
+  font-size: clamp(44px, 10vw, 164px);
+  letter-spacing: 1px;
+  color: #fff;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+  margin: 0;
+  z-index: 2;
+  text-align: center;
+  line-height: 0.9;
+  white-space: nowrap;
+}
+
+.dresscode-arc {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: -80px;
+  z-index: 3;
+  background: #fff;
+  border-radius: 0;
+  padding: 0 34px 36px;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.dresscode-arc::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -80px;
+  height: 80px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 0.5' preserveAspectRatio='none'%3E%3Cpath d='M0,0 Q0.5,0.5 1,0 L1,0.5 L0,0.5 Z' fill='%23fff'/%3E%3C/svg%3E") no-repeat center/cover;
+}
+
+.dresscode-arc::after {
+  content: "";
+  position: absolute;
+  top: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(62%, 480px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.75), transparent);
+  border-radius: 999px;
+}
+
+.dresscode-arc-content {
+  text-align: center;
+  margin: 0 auto;
+  padding-top: 84px;
+  position: relative;
+  z-index: 1;
+}
+
+.dresscode-subtitle {
+  font-family: var(--font-script);
+  font-size: clamp(25px, 3.5vw, 40px);
+  color: var(--ink);
+  margin: 0 0 14px;
+  line-height: 1.4;
+}
+
+.dresscode-layout {
+  max-width: 54rem;
+  margin: 0 auto;
   text-align: center;
 }
 
+.dresscode-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5vw;
+}
+
+.dresscode-description {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.7;
+  max-width: 100%;
+}
+
+.dresscode-description strong {
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.dresscode-moodboard {
+  margin: 0;
+  text-align: center;
+}
+
+.dresscode-moodboard-inline {
+  display: block;
+  max-width: 82rem;
+  margin: 0 auto 3vw;
+  padding: 1rem;
+  border: 0.0625rem solid rgba(201, 162, 39, 0.3);
+  background: #fffdfa;
+  box-shadow: 0 0.75rem 1.875rem rgba(23, 27, 38, 0.1);
+  box-sizing: border-box;
+}
+
+.dresscode-moodboard-media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+}
+
+.dresscode-moodboard-tint {
+  display: none;
+}
+
 .dresscode-moodboard-image {
+  display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  position: relative;
+  z-index: 1;
+  filter: brightness(1.14) saturate(1.06) contrast(1.02);
+}
+
+.dresscode-moodboard-caption {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.8125rem, 1.8vw, 1.0625rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .section-dresscode {
+    padding: 0 0 64px;
+  }
+
+  .dresscode-hero {
+    border-radius: 0;
+  }
+
+  .dresscode-hero-image {
+    height: clamp(430px, 72vh, 700px);
+  }
+
+  .dresscode-title {
+    font-size: clamp(34px, 11vw, 58px);
+    bottom: clamp(122px, 20vh, 220px);
+  }
+
+  .dresscode-arc {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    margin-top: -94px;
+    border-radius: 0;
+    padding: 0 16px 24px;
+  }
+
+  .dresscode-arc::before {
+    top: -94px;
+    height: 94px;
+  }
+
+  .dresscode-arc-content {
+    padding-top: 66px;
+  }
+
+  .dresscode-subtitle {
+    font-size: clamp(24px, 8.4vw, 34px);
+  }
+
+  .dresscode-copy {
+    gap: 0.625rem;
+  }
+
+  .dresscode-description {
+    font-size: clamp(0.9375rem, 3.8vw, 1.125rem);
+    line-height: 1.65;
+  }
+
+  .dresscode-moodboard-inline {
+    max-width: 90vw;
+    margin: 0 auto 3vw;
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .dresscode-layout {
+    max-width: 90vw;
+  }
 }
 
 .faq-list {
