@@ -1354,13 +1354,8 @@ main {
 
 .dresscode-moodboard-inline {
   display: block;
-  max-width: 82rem;
+  width: 100%;
   margin: 0 auto 3vw;
-  padding: 1rem;
-  border: 0.0625rem solid rgba(201, 162, 39, 0.3);
-  background: #fffdfa;
-  box-shadow: 0 0.75rem 1.875rem rgba(23, 27, 38, 0.1);
-  box-sizing: border-box;
 }
 
 .dresscode-moodboard-media {
