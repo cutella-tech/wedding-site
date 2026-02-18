@@ -388,7 +388,11 @@ main {
   width: 100%;
   aspect-ratio: 4 / 3;
   align-self: center;
-  overflow: visible;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .highlight-series-image-frame img {
@@ -396,48 +400,8 @@ main {
   height: 100%;
   object-fit: cover;
   display: block;
-  border-radius: 6px;
-  /* Brushed edge effect - irregular edges matching website bg */
-  -webkit-mask-image:
-    linear-gradient(to right,
-      transparent 0%,
-      rgba(0, 0, 0, 0.3) 2%,
-      rgba(0, 0, 0, 0.7) 4%,
-      black 8%,
-      black 92%,
-      rgba(0, 0, 0, 0.7) 96%,
-      rgba(0, 0, 0, 0.3) 98%,
-      transparent 100%),
-    linear-gradient(to bottom,
-      transparent 0%,
-      rgba(0, 0, 0, 0.4) 3%,
-      black 7%,
-      black 93%,
-      rgba(0, 0, 0, 0.4) 97%,
-      transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right,
-      transparent 0%,
-      rgba(0, 0, 0, 0.3) 2%,
-      rgba(0, 0, 0, 0.7) 4%,
-      black 8%,
-      black 92%,
-      rgba(0, 0, 0, 0.7) 96%,
-      rgba(0, 0, 0, 0.3) 98%,
-      transparent 100%),
-    linear-gradient(to bottom,
-      transparent 0%,
-      rgba(0, 0, 0, 0.4) 3%,
-      black 7%,
-      black 93%,
-      rgba(0, 0, 0, 0.4) 97%,
-      transparent 100%);
-  mask-composite: intersect;
-  filter: saturate(1.0) contrast(1.02);
-  box-shadow:
-    0 6px 24px rgba(139, 90, 43, 0.12),
-    0 2px 6px rgba(0, 0, 0, 0.06);
+  border-radius: 0;
+  filter: none;
 }
 
 /* Map frame for Location details */
@@ -714,14 +678,55 @@ main {
 .our-story-panel {
   width: min(97vw, 76rem);
   margin: clamp(2rem, 5vh, 4rem) auto 0;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.78) 0%,
-    #ececec 12%,
-    #ececec 88%,
-    rgba(255, 255, 255, 0.78) 100%
-  );
+  padding:
+    clamp(1.5rem, 3vw, 2.25rem)
+    clamp(1.5rem, 3vw, 2.25rem)
+    clamp(2.3rem, 4.6vw, 3.6rem);
+  background: #ececec;
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.3) 2%,
+      rgba(0, 0, 0, 0.7) 4%,
+      black 8%,
+      black 92%,
+      rgba(0, 0, 0, 0.7) 96%,
+      rgba(0, 0, 0, 0.3) 98%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.4) 3%,
+      black 7%,
+      black 93%,
+      rgba(0, 0, 0, 0.4) 97%,
+      transparent 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.3) 2%,
+      rgba(0, 0, 0, 0.7) 4%,
+      black 8%,
+      black 92%,
+      rgba(0, 0, 0, 0.7) 96%,
+      rgba(0, 0, 0, 0.3) 98%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.4) 3%,
+      black 7%,
+      black 93%,
+      rgba(0, 0, 0, 0.4) 97%,
+      transparent 100%
+    );
+  mask-composite: intersect;
 }
 
 .our-story-layout {
