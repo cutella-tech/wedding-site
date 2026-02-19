@@ -682,51 +682,7 @@ main {
     clamp(1.5rem, 3vw, 2.25rem)
     clamp(1.5rem, 3vw, 2.25rem)
     clamp(2.3rem, 4.6vw, 3.6rem);
-  background: #ececec;
-  -webkit-mask-image:
-    linear-gradient(
-      to right,
-      transparent 0%,
-      rgba(0, 0, 0, 0.3) 2%,
-      rgba(0, 0, 0, 0.7) 4%,
-      black 8%,
-      black 92%,
-      rgba(0, 0, 0, 0.7) 96%,
-      rgba(0, 0, 0, 0.3) 98%,
-      transparent 100%
-    ),
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgba(0, 0, 0, 0.4) 3%,
-      black 7%,
-      black 93%,
-      rgba(0, 0, 0, 0.4) 97%,
-      transparent 100%
-    );
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(
-      to right,
-      transparent 0%,
-      rgba(0, 0, 0, 0.3) 2%,
-      rgba(0, 0, 0, 0.7) 4%,
-      black 8%,
-      black 92%,
-      rgba(0, 0, 0, 0.7) 96%,
-      rgba(0, 0, 0, 0.3) 98%,
-      transparent 100%
-    ),
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgba(0, 0, 0, 0.4) 3%,
-      black 7%,
-      black 93%,
-      rgba(0, 0, 0, 0.4) 97%,
-      transparent 100%
-    );
-  mask-composite: intersect;
+  background: transparent;
 }
 
 .our-story-layout {
@@ -739,6 +695,47 @@ main {
 .our-story-copy {
   display: grid;
   gap: clamp(0.8rem, 1.6vw, 1.15rem);
+  position: relative;
+  isolation: isolate;
+  max-width: min(100%, 43.5rem);
+  margin: 0 auto;
+  padding: clamp(3.3rem, 4.9vw, 4.2rem) clamp(2.2rem, 3.4vw, 2.9rem) clamp(4.8rem, 7.2vw, 6rem);
+}
+
+.our-story-copy::before,
+.our-story-copy::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+
+.our-story-copy::before {
+  top: -9.9rem;
+  bottom: -8.4rem;
+  left: 50%;
+  width: calc(100% + clamp(2.1rem, 4.8vw, 4.5rem));
+  transform: translateX(-50%);
+  background-image: url("images/our-story/our-story-arch.svg");
+  z-index: -2;
+}
+
+.our-story-copy::after {
+  top: -13.8rem;
+  bottom: -12.4rem;
+  left: 50%;
+  width: calc(100% + clamp(5.4rem, 8.8vw, 8.5rem));
+  transform: translateX(-50%);
+  background-image: url("images/our-story/our-story-ornament.svg");
+  z-index: -1;
+  opacity: 0.95;
+}
+
+.our-story-copy > * {
+  position: relative;
+  z-index: 1;
 }
 
 .our-story-title {
@@ -751,7 +748,7 @@ main {
 .our-story-title-script {
   display: block;
   font-family: "Kuenstler Script", var(--font-script);
-  font-size: clamp(3.3rem, 7.35vw, 6.3rem);
+  font-size: 5.9rem;
   text-transform: lowercase;
   letter-spacing: 0.02em;
 }
@@ -759,7 +756,7 @@ main {
 .our-story-title-main {
   display: block;
   font-family: "Playfair Display", var(--font-serif);
-  font-size: clamp(2.2rem, 5.2vw, 4.4rem);
+  font-size: 4.1rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -767,7 +764,7 @@ main {
 .our-story-text {
   margin: 0;
   font-family: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", "Courier New", monospace;
-  font-size: clamp(0.87rem, 1.15vw, 1.08rem);
+  font-size: 0.97rem;
   line-height: 1.42;
   color: #252525;
 }
@@ -823,13 +820,32 @@ main {
   margin: 0.45rem 0 0;
   text-align: center;
   font-family: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", "Courier New", monospace;
-  font-size: clamp(0.95rem, 1.6vw, 1.25rem);
+  font-size: 1.05rem;
   color: #767676;
 }
 
 @media (max-width: 960px) {
   .our-story-layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .our-story-copy {
+    max-width: min(92vw, 41.5rem);
+    margin: 0 auto;
+    padding: clamp(2.5rem, 5.2vw, 3.1rem) clamp(1.35rem, 3.9vw, 2rem) clamp(3.8rem, 7.2vw, 4.8rem);
+  }
+
+  .our-story-copy::before {
+    width: calc(100% + clamp(1.6rem, 5.5vw, 3.3rem));
+    top: -7.1rem;
+    bottom: -7.1rem;
+  }
+
+  .our-story-copy::after {
+    width: calc(100% + clamp(4.7rem, 9.5vw, 6.8rem));
+    top: -10.8rem;
+    bottom: -10.6rem;
+    opacity: 0.92;
   }
 
   .our-story-gallery {
@@ -854,6 +870,26 @@ main {
   .our-story-panel {
     width: 96vw;
     padding: 1.1rem;
+  }
+
+  .our-story-copy {
+    max-width: min(94vw, 34rem);
+    padding: 2.2rem 1.1rem 3.5rem;
+  }
+
+  .our-story-copy::before {
+    width: 112%;
+    top: -2.8rem;
+    bottom: auto;
+    height: clamp(71.5rem, 440vw, 107rem);
+  }
+
+  .our-story-copy::after {
+    width: 126%;
+    top: -5.9rem;
+    bottom: auto;
+    height: clamp(80.5rem, 497vw, 118.5rem);
+    opacity: 0.86;
   }
 
   .our-story-text {
