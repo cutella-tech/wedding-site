@@ -644,6 +644,97 @@
     });
   });
 
+  const thingsTabsRoot = document.querySelector("[data-things-tabs-root]");
+  if (thingsTabsRoot) {
+    const tabs = Array.from(thingsTabsRoot.querySelectorAll("[data-things-tab]"));
+    const panels = Array.from(thingsTabsRoot.querySelectorAll("[data-things-panel]"));
+    const panelByName = new Map(panels.map((panel) => [panel.dataset.thingsPanel, panel]));
+
+    const setActiveThingsTab = (name, options = {}) => {
+      const { focusTab = false } = options;
+
+      tabs.forEach((tab) => {
+        const isActive = tab.dataset.thingsTab === name;
+        tab.classList.toggle("is-active", isActive);
+        tab.setAttribute("aria-selected", isActive ? "true" : "false");
+        tab.tabIndex = isActive ? 0 : -1;
+        if (isActive && focusTab) {
+          tab.focus();
+        }
+      });
+
+      panels.forEach((panel) => {
+        const isActive = panel.dataset.thingsPanel === name;
+        panel.classList.toggle("is-active", isActive);
+        panel.hidden = !isActive;
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const name = tab.dataset.thingsTab;
+        if (!name) {
+          return;
+        }
+        setActiveThingsTab(name);
+      });
+
+      tab.addEventListener("keydown", (event) => {
+        const key = event.key;
+        if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(key)) {
+          return;
+        }
+
+        const currentIndex = tabs.indexOf(tab);
+        if (currentIndex < 0) {
+          return;
+        }
+
+        let nextIndex = currentIndex;
+        if (key === "ArrowRight") {
+          nextIndex = (currentIndex + 1) % tabs.length;
+        } else if (key === "ArrowLeft") {
+          nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+        } else if (key === "Home") {
+          nextIndex = 0;
+        } else if (key === "End") {
+          nextIndex = tabs.length - 1;
+        }
+
+        event.preventDefault();
+        const nextTab = tabs[nextIndex];
+        if (!nextTab) {
+          return;
+        }
+
+        const name = nextTab.dataset.thingsTab;
+        if (!name) {
+          return;
+        }
+        setActiveThingsTab(name, { focusTab: true });
+      });
+    });
+
+    const initiallySelected = tabs.find((tab) => tab.getAttribute("aria-selected") === "true");
+    const initialName = initiallySelected?.dataset.thingsTab || tabs[0]?.dataset.thingsTab;
+    if (initialName) {
+      setActiveThingsTab(initialName);
+    }
+
+    // Ensure each tab points to a real panel.
+    tabs.forEach((tab) => {
+      const panelName = tab.dataset.thingsTab;
+      const panel = panelName ? panelByName.get(panelName) : null;
+      if (!panel) {
+        return;
+      }
+      const panelId = panel.id;
+      if (panelId) {
+        tab.setAttribute("aria-controls", panelId);
+      }
+    });
+  }
+
   const faqItems = Array.from(document.querySelectorAll(".faq-item"));
   faqItems.forEach((faqItem) => {
     faqItem.addEventListener("click", (event) => {

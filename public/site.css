@@ -82,6 +82,33 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Quattrocento";
+  src: url("fonts/things-to-do/quattrocento-regular.woff2") format("woff2"),
+    url("fonts/things-to-do/quattrocento-regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Quattrocento";
+  src: url("fonts/things-to-do/quattrocento-bold.woff2") format("woff2"),
+    url("fonts/things-to-do/quattrocento-bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alex Brush";
+  src: url("fonts/things-to-do/alex-brush-regular.woff2") format("woff2"),
+    url("fonts/things-to-do/alex-brush-regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --ink: #000000;
   --muted: #4a4a4a;
@@ -1797,6 +1824,318 @@ main {
 
 .card p {
   font-size: var(--text-md);
+}
+
+.things-tabs {
+  position: relative;
+  width: min(96vw, 1140px);
+  margin: 0 auto;
+  font-family: "Quattrocento", var(--font-serif);
+}
+
+.things-tab-rule {
+  display: block;
+  width: min(560px, 82vw);
+  margin: 0 auto 8px;
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+.things-tablist {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(15px, 3.4vw, 34px);
+  margin: 0 auto 16px;
+}
+
+.things-tab {
+  border: 0;
+  background: none;
+  margin: 0;
+  padding: 0 0 9px;
+  font-family: "Quattrocento", var(--font-serif);
+  font-size: clamp(0.98rem, 1.95vw, 1.22rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6d5f4f;
+  cursor: pointer;
+  position: relative;
+}
+
+.things-tab+.things-tab::before {
+  content: "/";
+  position: absolute;
+  left: calc(-0.5 * clamp(15px, 3.4vw, 34px));
+  top: 0;
+  color: rgba(60, 46, 29, 0.44);
+}
+
+.things-tab::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 2px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 200ms ease;
+}
+
+.things-tab:hover,
+.things-tab:focus-visible {
+  color: #2f2417;
+}
+
+.things-tab.is-active {
+  color: #2f2417;
+}
+
+.things-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.things-tab:focus-visible {
+  outline: 2px dashed var(--ink);
+  outline-offset: 4px;
+}
+
+.things-panels {
+  position: relative;
+}
+
+.things-panel {
+  position: relative;
+  padding-top: 6px;
+  animation: things-panel-in 260ms ease-out;
+}
+
+.things-panel[hidden] {
+  display: none !important;
+}
+
+.things-panel-ornament {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  width: clamp(52px, 7.3vw, 74px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.things-do-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.things-do-frame {
+  position: absolute;
+  width: clamp(88px, 13vw, 138px);
+  opacity: 0.36;
+}
+
+.things-do-frame--left {
+  top: 18px;
+  left: -26px;
+}
+
+.things-do-frame--right {
+  right: -8px;
+  bottom: 20px;
+  transform: scaleX(-1);
+}
+
+@keyframes things-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.things-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+  align-items: start;
+}
+
+.things-card {
+  background: #f8f2e3;
+  border: 1px solid #c2b29a;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 0 rgba(89, 73, 47, 0.1);
+  min-height: 100%;
+}
+
+.things-card--text-only {
+  background: linear-gradient(180deg, #f8f2e3 0%, #f3ebda 100%);
+}
+
+.things-card-image {
+  display: block;
+  max-width: 100%;
+  background: transparent;
+}
+
+.things-card-image--banner {
+  width: 100%;
+  aspect-ratio: 2.3 / 1;
+  object-fit: cover;
+  border-bottom: 1px solid rgba(74, 59, 38, 0.14);
+}
+
+.things-card-image--icon {
+  width: clamp(70px, 20vw, 118px);
+  height: auto;
+  object-fit: contain;
+  margin-top: 2px;
+}
+
+.things-card-body {
+  padding: 15px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 100%;
+}
+
+.things-card-title {
+  margin: 0;
+  font-family: "Alex Brush", var(--font-script);
+  font-size: clamp(1.68rem, 3.2vw, 2.12rem);
+  line-height: 1.04;
+  color: #2f2922;
+}
+
+.things-card-address {
+  margin: 0;
+  color: #534a3f;
+  font-size: clamp(0.86rem, 1.22vw, 0.95rem);
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+}
+
+.things-card-description {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.18vw, 0.98rem);
+  line-height: 1.52;
+  color: #2a241e;
+}
+
+.things-card-description a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+.things-card-tip {
+  margin: 0;
+  font-size: clamp(0.88rem, 1.18vw, 0.96rem);
+  line-height: 1.45;
+  color: #53493f;
+  font-style: italic;
+}
+
+.things-card-map {
+  margin-top: auto;
+  width: fit-content;
+  color: #403226;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-size: clamp(0.84rem, 1.14vw, 0.93rem);
+}
+
+.things-card-map:focus-visible {
+  outline: 2px dashed var(--ink);
+  outline-offset: 2px;
+}
+
+.things-beyond-list {
+  margin: 0;
+  padding-left: 1.05rem;
+  display: grid;
+  gap: 6px;
+}
+
+.things-beyond-list li {
+  margin: 0;
+  font-size: clamp(0.88rem, 1.16vw, 0.95rem);
+  line-height: 1.45;
+}
+
+.things-beyond-list a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+.things-mini-media {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.things-mini-media img {
+  width: auto;
+  max-width: 100%;
+  max-height: clamp(58px, 9vw, 96px);
+  object-fit: contain;
+  border-radius: 0;
+  background: transparent;
+}
+
+.things-mini-media--wide img:first-child {
+  max-height: clamp(58px, 8vw, 84px);
+}
+
+@media (max-width: 1024px) {
+  .things-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .things-tab {
+    letter-spacing: 0.12em;
+    font-size: clamp(0.94rem, 4.3vw, 1.08rem);
+  }
+
+  .things-panel-ornament {
+    display: none;
+  }
+
+  .things-do-decor {
+    display: none;
+  }
+
+  .things-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .things-card-title {
+    font-size: clamp(1.74rem, 9vw, 2.2rem);
+  }
+
+  .things-card-image--banner {
+    aspect-ratio: 2.05 / 1;
+  }
+
+  .things-mini-media img {
+    max-height: 78px;
+  }
 }
 
 .section-dresscode {
