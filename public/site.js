@@ -832,10 +832,65 @@
 
   const rsvpForm = document.querySelector("#rsvp-form");
   if (rsvpForm) {
+    const additionalGuestFields = rsvpForm.querySelector("#additional-guest-fields");
+    const additionalGuestRadios = rsvpForm.querySelectorAll('input[name="additionalGuest"]');
+    const additionalFirstName = rsvpForm.querySelector("#additionalFirstName");
+    const additionalLastName = rsvpForm.querySelector("#additionalLastName");
+    const messageToggle = rsvpForm.querySelector("#message-toggle");
+    const messageFields = rsvpForm.querySelector("#message-fields");
+    const messageTextarea = rsvpForm.querySelector("#message");
+
+    const syncAdditionalGuestFields = () => {
+      const selected = rsvpForm.querySelector('input[name="additionalGuest"]:checked');
+      const showAdditionalFields = selected?.value === "yes";
+
+      if (additionalGuestFields) {
+        additionalGuestFields.hidden = !showAdditionalFields;
+      }
+
+      if (additionalFirstName) {
+        additionalFirstName.required = showAdditionalFields;
+        if (!showAdditionalFields) {
+          additionalFirstName.value = "";
+        }
+      }
+
+      if (additionalLastName) {
+        additionalLastName.required = showAdditionalFields;
+        if (!showAdditionalFields) {
+          additionalLastName.value = "";
+        }
+      }
+    };
+
+    additionalGuestRadios.forEach((radio) => {
+      radio.addEventListener("change", syncAdditionalGuestFields);
+    });
+
+    if (messageToggle && messageFields) {
+      messageToggle.addEventListener("click", () => {
+        const isHidden = messageFields.hidden;
+        messageFields.hidden = !isHidden;
+        messageToggle.textContent = isHidden ? "Hide message field" : "Add a message for the couple";
+        if (!isHidden && messageTextarea) {
+          messageTextarea.value = "";
+        }
+      });
+    }
+
     rsvpForm.addEventListener("submit", (event) => {
       event.preventDefault();
       alert("Thank you for your RSVP! This form is stored locally for now.");
       rsvpForm.reset();
+      syncAdditionalGuestFields();
+      if (messageFields) {
+        messageFields.hidden = true;
+      }
+      if (messageToggle) {
+        messageToggle.textContent = "Add a message for the couple";
+      }
     });
+
+    syncAdditionalGuestFields();
   }
 })();

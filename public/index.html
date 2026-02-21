@@ -1042,25 +1042,15 @@
               </div>
             </div>
             <div>
-              <label for="email">Email *</label>
-              <input id="email" name="email" type="email" required />
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" />
             </div>
             <div>
               <label>Will you be attending? *</label>
-              <div class="form-row">
+              <div class="form-row option-row">
                 <label><input type="radio" name="attending" value="yes" required /> Joyfully Accept</label>
                 <label><input type="radio" name="attending" value="no" required /> Regretfully Decline</label>
               </div>
-            </div>
-            <div>
-              <label for="guestCount">Number of Guests *</label>
-              <select id="guestCount" name="guestCount" required>
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-              </select>
             </div>
             <div>
               <label for="dietary">Dietary Restrictions</label>
@@ -1068,8 +1058,52 @@
                 placeholder="Please let us know about any dietary restrictions or allergies"></textarea>
             </div>
             <div>
-              <label for="message">Message for the Couple</label>
-              <textarea id="message" name="message" rows="3" placeholder="Share a message with us!"></textarea>
+              <label>Would you like to RSVP for another invited guest? *</label>
+              <div class="form-row option-row">
+                <label><input type="radio" name="additionalGuest" value="yes" required /> Yes</label>
+                <label><input type="radio" name="additionalGuest" value="no" required /> No</label>
+              </div>
+            </div>
+            <div id="additional-guest-fields" class="form-stack" hidden>
+              <label>Additional Guest Details</label>
+              <div class="form-row">
+                <div>
+                  <label for="additionalFirstName">First Name *</label>
+                  <input id="additionalFirstName" name="additionalFirstName" type="text" />
+                </div>
+                <div>
+                  <label for="additionalLastName">Last Name *</label>
+                  <input id="additionalLastName" name="additionalLastName" type="text" />
+                </div>
+              </div>
+              <div>
+                <label for="additionalEmail">Email</label>
+                <input id="additionalEmail" name="additionalEmail" type="email" />
+              </div>
+              <div>
+                <label for="additionalDietary">Dietary Restrictions</label>
+                <textarea id="additionalDietary" name="additionalDietary" rows="3"
+                  placeholder="Please let us know about any dietary restrictions or allergies for this guest"></textarea>
+              </div>
+            </div>
+            <div>
+              <label for="transportHelp">Need a lift to the venue?</label>
+              <p class="form-help">
+                Most of our guests will be making their way by car or taxi, but we don't want anyone left stranded.
+                If you need help arranging transport, please let us know.
+              </p>
+              <textarea id="transportHelp" name="transportHelp" rows="4"
+                placeholder="Please let us know if you need a lift to the venue."></textarea>
+            </div>
+            <div>
+              <label>Message for the Couple (Optional)</label>
+              <button id="message-toggle" class="message-toggle" type="button">Add a message for the couple</button>
+              <div id="message-fields" hidden>
+                <p class="form-help">
+                  Planning a surprise for us? Let us know and we'll discreetly connect you with our wedding planner.
+                </p>
+                <textarea id="message" name="message" rows="3" placeholder="Share a message with us!"></textarea>
+              </div>
             </div>
             <button class="submit-button" type="submit">Submit RSVP</button>
           </form>
