@@ -1917,39 +1917,6 @@ main {
   display: none !important;
 }
 
-.things-panel-ornament {
-  position: absolute;
-  left: 50%;
-  bottom: 10px;
-  transform: translateX(-50%);
-  width: clamp(52px, 7.3vw, 74px);
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-.things-do-decor {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.things-do-frame {
-  position: absolute;
-  width: clamp(88px, 13vw, 138px);
-  opacity: 0.36;
-}
-
-.things-do-frame--left {
-  top: 18px;
-  left: -26px;
-}
-
-.things-do-frame--right {
-  right: -8px;
-  bottom: 20px;
-  transform: scaleX(-1);
-}
-
 @keyframes things-panel-in {
   from {
     opacity: 0;
@@ -1966,23 +1933,77 @@ main {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 2vw, 22px);
-  align-items: stretch;
+  align-items: start;
 }
 
 .things-card {
-  background: #f8f2e3;
-  border: 1px solid #c2b29a;
-  border-radius: 12px;
+  position: relative;
+  background: #f4f4f1;
+  border: 0;
+  border-radius: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 1px 0 rgba(89, 73, 47, 0.1);
-  min-height: 100%;
-  height: 100%;
+  min-height: 0;
+  height: auto;
+  padding: 14px;
+}
+
+.things-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.things-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("images/things-to-do/frames/square-frame.svg") center / 100% 100%
+    no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.things-card--square-wide::before {
+  background: url("images/things-to-do/frames/square-frame-wide.svg") center / 100% 100%
+    no-repeat;
+}
+
+.things-card::after {
+  content: none;
 }
 
 .things-card--text-only {
-  background: linear-gradient(180deg, #f8f2e3 0%, #f3ebda 100%);
+  background: linear-gradient(180deg, #f4f4f1 0%, #f1f2ef 100%);
+}
+
+.things-card--ornate {
+  padding: 12px;
+  background: transparent;
+}
+
+.things-card--ornate-hevre::before {
+  inset: 0;
+  background: url("images/things-to-do/frames/ornate-frame-hevre.svg") center /
+    100% 100% no-repeat;
+}
+
+.things-card--ornate-miod::before {
+  inset: 0;
+  background: url("images/things-to-do/frames/ornate-frame-miod.svg") center /
+    100% 100% no-repeat;
+}
+
+.things-card--ornate-drink::before {
+  inset: 0;
+  background: url("images/things-to-do/frames/ornate-frame-drink.svg") center /
+    100% 100% no-repeat;
+}
+
+.things-card--ornate-do::before {
+  inset: 0;
+  background: url("images/things-to-do/frames/ornate-frame-mercy.svg") center /
+    100% 100% no-repeat;
 }
 
 .things-card-image {
@@ -1995,29 +2016,42 @@ main {
   width: 100%;
   aspect-ratio: 2.3 / 1;
   object-fit: cover;
-  border-bottom: 1px solid rgba(74, 59, 38, 0.14);
+  border: 1px solid rgba(89, 74, 49, 0.2);
+  background: #eeeae2;
 }
 
 .things-card-image--icon {
-  width: clamp(70px, 20vw, 118px);
+  width: clamp(56px, 14vw, 88px);
   height: auto;
   object-fit: contain;
-  margin-top: 2px;
+  margin: 6px auto 0;
+}
+
+.things-card-image--icon-compact {
+  width: clamp(40px, 8vw, 60px);
 }
 
 .things-card-body {
-  padding: 15px 16px 16px;
+  padding: 16px 20px 18px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  min-height: 100%;
+  gap: 10px;
+  min-height: 0;
   flex: 1 1 auto;
+  width: 100%;
+  text-align: center;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.things-card--ornate .things-card-body {
+  padding: 22px 24px 24px;
 }
 
 .things-card-title {
   margin: 0;
   font-family: "Alex Brush", var(--font-script);
-  font-size: clamp(1.68rem, 3.2vw, 2.12rem);
+  font-size: clamp(1.38rem, 2.35vw, 1.78rem);
   line-height: 1.04;
   color: #2f2922;
 }
@@ -2025,16 +2059,53 @@ main {
 .things-card-address {
   margin: 0;
   color: #534a3f;
-  font-size: clamp(0.86rem, 1.22vw, 0.95rem);
+  font-size: clamp(0.88rem, 1.26vw, 0.98rem);
   letter-spacing: 0.01em;
   line-height: 1.45;
 }
 
 .things-card-description {
   margin: 0;
-  font-size: clamp(0.9rem, 1.18vw, 0.98rem);
+  font-size: clamp(0.92rem, 1.22vw, 1.02rem);
   line-height: 1.52;
   color: #2a241e;
+  max-width: 30ch;
+}
+
+.things-grid--drink .things-card-description {
+  line-height: 1.45;
+}
+
+.things-grid--drink .things-card-body {
+  padding: 14px 18px 16px;
+  gap: 8px;
+}
+
+.things-grid--drink .things-card--ornate-drink .things-card-body {
+  padding-top: 36px;
+}
+
+.things-grid--drink .things-card-title,
+.things-grid--do .things-card-title {
+  font-size: clamp(1.18rem, 1.95vw, 1.52rem);
+}
+
+.things-grid--drink .things-card--ornate-drink .things-card-title {
+  font-size: clamp(1.02rem, 1.6vw, 1.26rem);
+  line-height: 1.06;
+}
+
+.things-grid--drink .things-card-address,
+.things-grid--do .things-card-address {
+  font-size: clamp(0.82rem, 1.06vw, 0.9rem);
+  line-height: 1.36;
+}
+
+.things-grid--drink .things-card-description,
+.things-grid--do .things-card-description {
+  font-size: clamp(0.82rem, 1.06vw, 0.91rem);
+  line-height: 1.38;
+  max-width: 28ch;
 }
 
 .things-card-description a {
@@ -2053,7 +2124,7 @@ main {
 .things-card-map {
   order: 99;
   margin-top: auto;
-  padding-top: 8px;
+  padding-top: 12px;
   display: inline-block;
   width: fit-content;
   color: #403226;
@@ -2072,6 +2143,8 @@ main {
   padding-left: 1.05rem;
   display: grid;
   gap: 6px;
+  text-align: left;
+  align-self: stretch;
 }
 
 .things-beyond-list li {
@@ -2089,6 +2162,7 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
+  justify-content: center;
   gap: 10px;
   margin-top: 4px;
 }
@@ -2096,14 +2170,135 @@ main {
 .things-mini-media img {
   width: auto;
   max-width: 100%;
-  max-height: clamp(58px, 9vw, 96px);
+  max-height: clamp(50px, 8vw, 82px);
   object-fit: contain;
   border-radius: 0;
   background: transparent;
 }
 
 .things-mini-media--wide img:first-child {
-  max-height: clamp(58px, 8vw, 84px);
+  max-height: clamp(50px, 7vw, 76px);
+}
+
+.things-mini-media--beyond {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "mount cave"
+    "salt mine";
+  align-items: end;
+  justify-items: center;
+  gap: 6px 8px;
+  width: min(86%, 280px);
+  margin: 8px auto 0;
+}
+
+.things-mini-media--beyond img:nth-child(1) {
+  grid-area: mount;
+  max-height: 82px;
+}
+
+.things-mini-media--beyond img:nth-child(2) {
+  grid-area: cave;
+  max-height: 86px;
+}
+
+.things-mini-media--beyond img:nth-child(3) {
+  grid-area: mine;
+  max-height: 74px;
+}
+
+.things-mini-media--beyond img:nth-child(4) {
+  grid-area: salt;
+  max-height: 64px;
+}
+
+.things-grid--do .things-card > .things-card-image--banner {
+  width: calc(100% - 34px);
+  margin: 24px auto 8px;
+  aspect-ratio: 2.2 / 1;
+  max-height: 122px;
+}
+
+.things-grid--do .things-card--wide > .things-card-image--banner {
+  width: calc(100% - 34px);
+  margin-top: 46px;
+  max-height: 132px;
+}
+
+.things-grid--do .things-card--ornate-do .things-card-body {
+  padding-top: 24px;
+}
+
+.things-grid--do .things-card--ornate-do .things-card-image--banner {
+  width: calc(100% - 44px);
+  margin-top: 6px;
+  max-height: 118px;
+}
+
+.things-grid--do .things-card--ornate-do .things-mini-media--beyond {
+  margin-top: 14px;
+}
+
+@media (min-width: 1025px) {
+  .things-grid--eat,
+  .things-grid--drink,
+  .things-grid--do {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .things-grid--eat > .things-card,
+  .things-grid--drink > .things-card,
+  .things-grid--do > .things-card {
+    grid-column: span 2;
+  }
+
+  .things-grid--eat .things-card--wide,
+  .things-grid--drink .things-card--wide,
+  .things-grid--do .things-card--wide {
+    grid-column: span 3;
+  }
+
+  .things-grid--eat .things-card {
+    height: 438px;
+    aspect-ratio: auto;
+  }
+
+  .things-grid--drink .things-card,
+  .things-grid--do .things-card {
+    height: auto;
+    aspect-ratio: 306 / 452;
+  }
+
+  .things-grid--eat .things-card--square-wide {
+    width: 104%;
+    justify-self: center;
+  }
+
+  .things-grid--eat .things-card--wide,
+  .things-grid--drink .things-card--wide {
+    aspect-ratio: 1 / 1;
+  }
+
+  .things-grid--drink .things-card--ornate-drink.things-card--wide {
+    aspect-ratio: 500 / 480;
+  }
+
+  .things-grid--eat .things-card--ornate-hevre,
+  .things-grid--eat .things-card--ornate-miod {
+    height: 438px;
+    width: 102%;
+    justify-self: center;
+    aspect-ratio: auto;
+  }
+
+  .things-grid--do .things-card--wide {
+    aspect-ratio: 507 / 500;
+  }
+
+  .things-grid--eat .things-card-image--banner {
+    aspect-ratio: 2.75 / 1;
+  }
 }
 
 @media (max-width: 1024px) {
@@ -2116,10 +2311,6 @@ main {
   .things-tab {
     letter-spacing: 0.12em;
     font-size: clamp(0.94rem, 4.3vw, 1.08rem);
-  }
-
-  .things-panel-ornament {
-    display: none;
   }
 
   .things-do-decor {
