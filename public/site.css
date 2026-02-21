@@ -1364,6 +1364,13 @@ main {
   font-size: var(--text-md);
 }
 
+.gifts-note-gift {
+  display: block;
+  width: clamp(88px, 16vw, 128px);
+  margin: 26px auto 0;
+  height: auto;
+}
+
 .gifts-note-wreath {
   display: block;
   width: min(92vw, 920px);
