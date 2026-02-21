@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Parisienne";
-  src: url("zola-assets/fonts/Parisienne-Regular.ttf") format("truetype");
+  src: url("site-assets/fonts/Parisienne-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "Pinyon Script";
-  src: url("zola-assets/fonts/PinyonScript-Regular.ttf") format("truetype");
+  src: url("site-assets/fonts/PinyonScript-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -16,8 +16,7 @@
 
 @font-face {
   font-family: "Kuenstler Script";
-  src: url("zola-assets/fonts/kuenstler.ttf") format("truetype"),
-    url("zola-assets/kuenstler.ttf") format("truetype");
+  src: url("site-assets/fonts/kuenstler.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -25,7 +24,7 @@
 
 @font-face {
   font-family: "Pinyon Script";
-  src: url("zola-assets/fonts/Parisienne-Regular.ttf") format("truetype");
+  src: url("site-assets/fonts/Parisienne-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -34,7 +33,7 @@
 
 @font-face {
   font-family: "Libre Baskerville";
-  src: url("zola-assets/fonts/LibreBaskerville-Regular.ttf") format("truetype");
+  src: url("site-assets/fonts/LibreBaskerville-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -42,7 +41,7 @@
 
 @font-face {
   font-family: "Playfair Display";
-  src: url("zola-assets/fonts/PlayfairDisplay-Regular.ttf") format("truetype");
+  src: url("site-assets/fonts/PlayfairDisplay-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -50,7 +49,7 @@
 
 @font-face {
   font-family: "Libre Baskerville";
-  src: url("zola-assets/fonts/LibreBaskerville-Italic.ttf") format("truetype");
+  src: url("site-assets/fonts/LibreBaskerville-Italic.ttf") format("truetype");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -58,7 +57,7 @@
 
 @font-face {
   font-family: "Libre Baskerville";
-  src: url("zola-assets/fonts/LibreBaskerville-Bold.ttf") format("truetype");
+  src: url("site-assets/fonts/LibreBaskerville-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -66,8 +65,8 @@
 
 @font-face {
   font-family: "Proxima Nova";
-  src: url("zola-assets/fonts/ProximaNova-Regular.woff2") format("woff2"),
-    url("zola-assets/fonts/ProximaNova-Regular.woff") format("woff");
+  src: url("site-assets/fonts/ProximaNova-Regular.woff2") format("woff2"),
+    url("site-assets/fonts/ProximaNova-Regular.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -75,8 +74,8 @@
 
 @font-face {
   font-family: "Proxima Nova";
-  src: url("zola-assets/fonts/ProximaNova-Bold.woff2") format("woff2"),
-    url("zola-assets/fonts/ProximaNova-Bold.woff") format("woff");
+  src: url("site-assets/fonts/ProximaNova-Bold.woff2") format("woff2"),
+    url("site-assets/fonts/ProximaNova-Bold.woff") format("woff");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -84,8 +83,8 @@
 
 @font-face {
   font-family: "Quattrocento";
-  src: url("fonts/things-to-do/quattrocento-regular.woff2") format("woff2"),
-    url("fonts/things-to-do/quattrocento-regular.woff") format("woff");
+  src: url("site-assets/fonts/quattrocento-regular.woff2") format("woff2"),
+    url("site-assets/fonts/quattrocento-regular.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -93,8 +92,8 @@
 
 @font-face {
   font-family: "Quattrocento";
-  src: url("fonts/things-to-do/quattrocento-bold.woff2") format("woff2"),
-    url("fonts/things-to-do/quattrocento-bold.woff") format("woff");
+  src: url("site-assets/fonts/quattrocento-bold.woff2") format("woff2"),
+    url("site-assets/fonts/quattrocento-bold.woff") format("woff");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -102,8 +101,8 @@
 
 @font-face {
   font-family: "Alex Brush";
-  src: url("fonts/things-to-do/alex-brush-regular.woff2") format("woff2"),
-    url("fonts/things-to-do/alex-brush-regular.woff") format("woff");
+  src: url("site-assets/fonts/alex-brush-regular.woff2") format("woff2"),
+    url("site-assets/fonts/alex-brush-regular.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
