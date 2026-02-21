@@ -2081,6 +2081,16 @@ main {
   gap: 8px;
 }
 
+.things-grid--drink .things-card-image--icon,
+.things-grid--drink .things-mini-media {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.things-grid--drink .things-card-map {
+  margin-top: 0;
+}
+
 .things-grid--drink .things-card--ornate-drink .things-card-body {
   padding-top: 36px;
 }
@@ -2218,14 +2228,14 @@ main {
 .things-mini-media--beyond img:nth-child(3) {
   grid-area: mine;
   max-height: 74px;
-  margin-left: -30px;
+  margin-left: -80px;
   z-index: 2;
 }
 
 .things-mini-media--beyond img:nth-child(4) {
   grid-area: salt;
   max-height: 44px;
-  margin-right: -120px;
+  margin-right: -80px;
   margin-bottom: -2px;
   z-index: 3;
 }
