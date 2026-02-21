@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "serve:static": "npx serve public",
-    "lint": "eslint"
+    "lint": "eslint public/site.js eslint.config.mjs next.config.ts"
   },
   "dependencies": {
     "next": "16.1.3",

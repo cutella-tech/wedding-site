@@ -769,7 +769,6 @@
         });
 
         const updateMetrics = () => {
-          const sliderWidth = slider.getBoundingClientRect().width;
           const slideWidth = originalSlides[0].getBoundingClientRect().width;
           const baseWidth = originalSlides.reduce((total, slide) => total + slide.getBoundingClientRect().width, 0);
 
