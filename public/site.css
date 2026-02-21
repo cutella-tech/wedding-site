@@ -1419,10 +1419,10 @@ main {
 }
 
 .schedule-portrait--rect {
-  width: 404px;
-  margin-top: 30px;
-  margin-left: 62px;
-  aspect-ratio: 0.88 / 1;
+  width: 319px;
+  margin-top: 26px;
+  margin-left: 86px;
+  aspect-ratio: 1 / 1;
 }
 
 .schedule-portrait--oval {
@@ -1501,10 +1501,20 @@ main {
   font-size: 7rem;
   line-height: 0.78;
   letter-spacing: 0;
-  text-transform: lowercase;
+  text-transform: none;
   text-align: center;
   max-width: 6ch;
-  margin: 0 auto 30px;
+  margin: 0 auto 20px;
+}
+
+.schedule-note {
+  margin: 0 auto 1.2rem;
+  max-width: 52ch;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  line-height: 1.45;
+  color: #4a4a4a;
 }
 
 .schedule-timeline {
@@ -1588,15 +1598,17 @@ main {
   margin: 0;
   display: flex;
   align-items: baseline;
-  gap: 0.5rem;
-  font-family: "Playfair Display", var(--font-serif);
-  font-size: 2.08rem;
-  line-height: 1.05;
+  gap: 0.35rem;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.22rem;
+  line-height: 1.12;
   color: #171717;
 }
 
 .schedule-item-time {
   white-space: nowrap;
+  font-weight: 700;
 }
 
 .schedule-item-divider {
@@ -1606,7 +1618,8 @@ main {
 .schedule-item-copy p {
   margin: 0.32rem 0 0;
   max-width: 40ch;
-  font-family: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", "Courier New", monospace;
+  font-family: var(--font-serif);
+  font-weight: 400;
   font-size: 1.04rem;
   line-height: 1.42;
   color: #232323;
@@ -1637,7 +1650,9 @@ main {
   }
 
   .schedule-portrait--rect {
-    width: clamp(238px, 30vw, 368px);
+    width: clamp(188px, 24.8vw, 292px);
+    margin-top: clamp(18px, 2vw, 24px);
+    margin-left: clamp(76px, 7vw, 110px);
   }
 
   .schedule-portrait--oval {
@@ -1647,6 +1662,12 @@ main {
   .schedule-title {
     font-size: clamp(4.6rem, 7.2vw, 6.4rem);
     margin-bottom: clamp(1rem, 2.1vw, 1.8rem);
+  }
+
+  .schedule-note {
+    max-width: 48ch;
+    font-size: 0.92rem;
+    margin-bottom: 1rem;
   }
 
   .schedule-timeline {
@@ -1667,7 +1688,7 @@ main {
   }
 
   .schedule-item-title {
-    font-size: clamp(1.56rem, 2.3vw, 1.9rem);
+    font-size: clamp(1.05rem, 1.35vw, 1.18rem);
   }
 
   .schedule-item-copy p {
