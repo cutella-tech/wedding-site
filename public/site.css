@@ -2108,6 +2108,18 @@ main {
   max-width: 28ch;
 }
 
+.things-grid--eat .things-card--ornate-hevre .things-card-description,
+.things-grid--eat .things-card--ornate-miod .things-card-description {
+  max-width: 45ch;
+  width: 95%;
+}
+
+.things-grid--eat .things-card--ornate-hevre .things-card-image--banner,
+.things-grid--eat .things-card--ornate-miod .things-card-image--banner {
+  aspect-ratio: 4 / 1;
+  object-position: center;
+}
+
 .things-card-description a {
   color: inherit;
   text-underline-offset: 2px;
