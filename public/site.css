@@ -1966,7 +1966,7 @@ main {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 2vw, 22px);
-  align-items: start;
+  align-items: stretch;
 }
 
 .things-card {
@@ -1978,6 +1978,7 @@ main {
   flex-direction: column;
   box-shadow: 0 1px 0 rgba(89, 73, 47, 0.1);
   min-height: 100%;
+  height: 100%;
 }
 
 .things-card--text-only {
@@ -2010,6 +2011,7 @@ main {
   flex-direction: column;
   gap: 8px;
   min-height: 100%;
+  flex: 1 1 auto;
 }
 
 .things-card-title {
@@ -2049,7 +2051,10 @@ main {
 }
 
 .things-card-map {
+  order: 99;
   margin-top: auto;
+  padding-top: 8px;
+  display: inline-block;
   width: fit-content;
   color: #403226;
   text-decoration: underline;
