@@ -1508,7 +1508,7 @@ main {
 }
 
 .schedule-note {
-  margin: 0 auto 1.2rem;
+  margin: 0 auto 3rem;
   max-width: 52ch;
   text-align: center;
   font-family: var(--font-serif);
@@ -1667,7 +1667,7 @@ main {
   .schedule-note {
     max-width: 48ch;
     font-size: 0.92rem;
-    margin-bottom: 1rem;
+    margin-bottom: 1.35rem;
   }
 
   .schedule-timeline {
