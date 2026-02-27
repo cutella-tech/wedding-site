@@ -376,6 +376,148 @@ main {
   --home-highlight-zoom: 0;
 }
 
+.home-envelope {
+  width: min(92vw, 655px);
+  margin: clamp(2.8rem, 6vw, 4.8rem) auto 0;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.home-envelope:hover {
+  transform: translateY(-2px);
+}
+
+.home-envelope:focus-visible {
+  outline: 2px dashed var(--ink);
+  outline-offset: 6px;
+}
+
+.home-envelope-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 655 / 755;
+  font-size: clamp(5.2px, 1.45vw, 10px);
+  user-select: none;
+}
+
+.home-envelope-layer {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.home-envelope-layer img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+
+.home-envelope-back {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 1;
+}
+
+.home-envelope-card {
+  top: 7.35%;
+  left: 1.26%;
+  width: 97.48%;
+  height: 60.8%;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.home-envelope-card img {
+  width: 100.92%;
+  height: auto;
+  transform: translateY(-0.86%);
+}
+
+.home-envelope-front {
+  top: 36.28%;
+  left: 0;
+  width: 100%;
+  height: 63.72%;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.home-envelope-front img {
+  width: 106.15%;
+  height: auto;
+  transform: translateX(-3.24%);
+}
+
+.home-envelope-seal {
+  top: 56.14%;
+  left: 36.19%;
+  width: 27.61%;
+  height: 24.03%;
+  object-fit: contain;
+  z-index: 5;
+}
+
+.home-envelope-text {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.home-envelope-heading {
+  top: 21.64%;
+  width: 46.64%;
+  margin: 0;
+  font-family: "Kuenstler Script", var(--font-script);
+  font-size: 6.2em;
+  font-weight: 600;
+  line-height: 1;
+  color: #000;
+  z-index: 3;
+}
+
+.home-envelope-copy {
+  top: 32.81%;
+  width: 51.5%;
+  margin: 0;
+  font-family: "Quattrocento", var(--font-serif);
+  font-size: 2.47em;
+  font-weight: 400;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.38;
+  color: #000;
+  z-index: 3;
+}
+
+.home-envelope-footer {
+  top: 85.72%;
+  width: 63.5%;
+  margin: 0;
+  font-family: "Pinyon Script", "Parisienne", var(--font-script);
+  font-size: 3.5em;
+  font-weight: 400;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  letter-spacing: 0.01em;
+  line-height: 1.38;
+  white-space: nowrap;
+  color: #faf1e1;
+  z-index: 6;
+}
+
 /* Highlight series - Scroll-driven carousel */
 .highlight-series {
   --highlight-zoom: 0;

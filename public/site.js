@@ -170,6 +170,9 @@
     }
   }
 
+  // Backend endpoint that forwards RSVP data to Google Apps Script.
+  const RSVP_API_URL = "/api/rsvp";
+
   const rootStyle = document.documentElement.style;
   const siteHeader = document.querySelector(".site-header");
   const syncViewportLayoutVars = () => {
@@ -838,6 +841,71 @@
     const messageToggle = rsvpForm.querySelector("#message-toggle");
     const messageFields = rsvpForm.querySelector("#message-fields");
     const messageTextarea = rsvpForm.querySelector("#message");
+    const submitButton = rsvpForm.querySelector(".submit-button");
+
+    const getTrimmedFormValue = (formData, key) => String(formData.get(key) || "").trim();
+
+    const normalizeAttendingValue = (value) => {
+      const normalized = String(value || "").trim().toLowerCase();
+      if (["yes", "y", "accept", "joyfully accept", "going", "attending"].includes(normalized)) {
+        return "yes";
+      }
+      if (["no", "n", "decline", "regretfully decline", "not attending"].includes(normalized)) {
+        return "no";
+      }
+      throw new Error("Please choose whether you are attending.");
+    };
+
+    const buildRsvpPayload = (formData) => {
+      const attending = normalizeAttendingValue(formData.get("attending"));
+      const guests = [];
+      const includeAdditionalGuest = getTrimmedFormValue(formData, "additionalGuest").toLowerCase() === "yes";
+
+      const primaryGuest = {
+        firstName: getTrimmedFormValue(formData, "firstName"),
+        lastName: getTrimmedFormValue(formData, "lastName"),
+        email: getTrimmedFormValue(formData, "email"),
+        dietary: getTrimmedFormValue(formData, "dietary"),
+        transportHelp: getTrimmedFormValue(formData, "transportHelp"),
+        message: getTrimmedFormValue(formData, "message"),
+        attending,
+        isAdditionalGuest: false,
+      };
+
+      guests.push(primaryGuest);
+
+      if (includeAdditionalGuest) {
+        const additionalGuest = {
+          firstName: getTrimmedFormValue(formData, "additionalFirstName"),
+          lastName: getTrimmedFormValue(formData, "additionalLastName"),
+          email: getTrimmedFormValue(formData, "additionalEmail"),
+          dietary: getTrimmedFormValue(formData, "additionalDietary"),
+          transportHelp: getTrimmedFormValue(formData, "transportHelp"),
+          message: "",
+          attending,
+          isAdditionalGuest: true,
+        };
+
+        if (additionalGuest.firstName && additionalGuest.lastName) {
+          guests.push(additionalGuest);
+        }
+      }
+
+      return {
+        attending,
+        guests,
+        submittedAt: new Date().toISOString(),
+        source: "wedding-site",
+      };
+    };
+
+    const setSubmitState = (isSubmitting) => {
+      if (!submitButton) {
+        return;
+      }
+      submitButton.disabled = isSubmitting;
+      submitButton.textContent = isSubmitting ? "Submitting..." : "Submit RSVP";
+    };
 
     const syncAdditionalGuestFields = () => {
       const selected = rsvpForm.querySelector('input[name="additionalGuest"]:checked');
@@ -877,16 +945,54 @@
       });
     }
 
-    rsvpForm.addEventListener("submit", (event) => {
+    rsvpForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      alert("Thank you for your RSVP! This form is stored locally for now.");
-      rsvpForm.reset();
-      syncAdditionalGuestFields();
-      if (messageFields) {
-        messageFields.hidden = true;
+
+      if (!RSVP_API_URL) {
+        alert("RSVP integration is not configured yet.");
+        return;
       }
-      if (messageToggle) {
-        messageToggle.textContent = "Add a message for the couple";
+
+      try {
+        const formData = new FormData(rsvpForm);
+        const payload = buildRsvpPayload(formData);
+
+        setSubmitState(true);
+
+        const response = await fetch(RSVP_API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+
+        let responseBody = null;
+        try {
+          responseBody = await response.json();
+        } catch {
+          responseBody = null;
+        }
+
+        if (!response.ok || (responseBody && responseBody.status === "error")) {
+          const message = responseBody && responseBody.message ? responseBody.message : "Could not submit RSVP.";
+          throw new Error(message);
+        }
+
+        alert("Thank you for your RSVP! We've received your submission.");
+        rsvpForm.reset();
+        syncAdditionalGuestFields();
+        if (messageFields) {
+          messageFields.hidden = true;
+        }
+        if (messageToggle) {
+          messageToggle.textContent = "Add a message for the couple";
+        }
+      } catch (error) {
+        console.error("RSVP submission failed:", error);
+        alert("We couldn't record your RSVP right now. Please try again in a minute.");
+      } finally {
+        setSubmitState(false);
       }
     });
 
