@@ -2994,6 +2994,22 @@ main {
   margin: 8px auto 0;
 }
 
+#section-gallery {
+  background-image: url("images/gallery/gallery-background-upscaled.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+#section-gallery .section-title {
+  color: #fff;
+  font-family: "Kuenstler Script", var(--font-script);
+  font-size: clamp(44px, 10vw, 164px);
+  letter-spacing: 1px;
+  line-height: 0.9;
+  font-weight: 400;
+}
+
 .gallery-placeholder-frame {
   width: 100%;
   height: auto;
@@ -3046,6 +3062,10 @@ main {
 }
 
 @media (max-width: 600px) {
+  #section-gallery .section-title {
+    font-size: clamp(34px, 11vw, 58px);
+  }
+
   .gallery-placeholder-content {
     width: min(72%, 320px);
     top: 53%;
