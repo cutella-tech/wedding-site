@@ -584,7 +584,10 @@
 
     const headingText = (title.textContent || "").trim();
     const charCount = headingText.length;
-    const durationMs = Math.min(4000, Math.max(1000, charCount * 70));
+    const explicitDuration = Number(title.getAttribute("data-write-duration"));
+    const durationMs = Number.isFinite(explicitDuration) && explicitDuration > 0
+      ? explicitDuration
+      : Math.min(4000, Math.max(1000, charCount * 70));
     title.style.setProperty("--write-duration", `${durationMs}ms`);
 
     title.classList.add("write-once");

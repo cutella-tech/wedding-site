@@ -673,7 +673,7 @@ main {
 .highlight-series-cta {
   width: fit-content;
   border: none;
-  background: var(--accent);
+  background: #85A18D;
   color: var(--ink);
   padding: 0.78rem 1.4rem;
   border-radius: 4px;
@@ -689,7 +689,7 @@ main {
 }
 
 .highlight-series-cta:hover {
-  background: #d4b896;
+  background: #758f7d;
 }
 
 /* Navigation column */
@@ -1451,7 +1451,7 @@ main {
 }
 
 .rsvp-button {
-  background: var(--accent);
+  background: #85A18D;
   border: none;
   border-radius: 4px;
   padding: 16px 32px;
@@ -3162,7 +3162,7 @@ textarea {
 }
 
 .submit-button {
-  background: var(--accent);
+  background: #85A18D;
   color: var(--ink);
   border: none;
   border-radius: 6px;
