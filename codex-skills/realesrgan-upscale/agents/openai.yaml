@@ -1,0 +1,4 @@
+interface:
+  display_name: "Real-ESRGAN Upscale"
+  short_description: "Upscale images with Apple GPU"
+  default_prompt: "Use $realesrgan-upscale to upscale this image with Real-ESRGAN on Apple Silicon."
