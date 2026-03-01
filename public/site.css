@@ -2196,6 +2196,17 @@ main {
   padding: 0 0 1rem;
 }
 
+.travel-tip-illustration {
+  display: block;
+  width: min(100%, 220px);
+  height: auto;
+  margin: 0 auto 1rem;
+}
+
+.travel-tip-illustration--car-rental {
+  width: min(100%, 187px);
+}
+
 .travel-tip-body p:first-child {
   margin-top: 0;
 }
