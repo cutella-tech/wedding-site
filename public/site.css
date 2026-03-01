@@ -373,12 +373,69 @@ main {
 
 #section-home.section {
   padding-top: 0;
+  padding-bottom: 0;
   --home-highlight-zoom: 0;
 }
 
-.home-envelope {
-  width: min(92vw, 655px);
+#section-schedule.section {
+  padding-bottom: 0;
+}
+
+.home-envelope-scene {
+  --home-envelope-width: min(92vw, 655px);
+  --home-envelope-height: calc(var(--home-envelope-width) * 755 / 655);
+  --home-envelope-lift: -1.5rem;
+  --home-envelope-tray-shift: 0px;
+  position: relative;
+  width: 100vw;
+  max-width: 100vw;
   margin: clamp(2.8rem, 6vw, 4.8rem) auto 0;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(16rem, 30vw, 22rem);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  left: 50%;
+  transform: translateX(-50%);
+  background: none;
+}
+
+.home-envelope-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(8, 12, 11, 0.14), rgba(8, 12, 11, 0.22)),
+    url("images/home/rsvp-scene-background-upscaled.jpg") center 42% / cover no-repeat;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.home-envelope-scene::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(10rem, 24vw, 18rem);
+  background: linear-gradient(180deg, rgba(5, 7, 7, 0), rgba(5, 7, 7, 0.22));
+  z-index: 1;
+  pointer-events: none;
+}
+
+.home-envelope-scene-tray {
+  position: absolute;
+  left: calc(50% + var(--home-envelope-tray-shift));
+  top: calc(50% + var(--home-envelope-lift));
+  width: min(1760px, 132vw);
+  max-width: none;
+  transform: translateX(-37.63%);
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
+.home-envelope {
+  width: var(--home-envelope-width);
+  margin: 0 auto;
   display: block;
   padding: 0;
   border: 0;
@@ -386,10 +443,13 @@ main {
   appearance: none;
   cursor: pointer;
   transition: transform 0.2s ease;
+  position: relative;
+  z-index: 3;
+  transform: translateY(-1.5rem);
 }
 
 .home-envelope:hover {
-  transform: translateY(-2px);
+  transform: translateY(calc(-1.5rem - 2px));
 }
 
 .home-envelope:focus-visible {
@@ -404,6 +464,7 @@ main {
   aspect-ratio: 655 / 755;
   font-size: clamp(5.2px, 1.45vw, 10px);
   user-select: none;
+  filter: drop-shadow(0 24px 36px rgba(22, 18, 11, 0.28));
 }
 
 .home-envelope-layer {
@@ -518,11 +579,49 @@ main {
   z-index: 6;
 }
 
+@media (max-width: 900px) {
+  .home-envelope-scene {
+    padding: clamp(1.4rem, 4vw, 2rem) 0 clamp(11rem, 28vw, 14rem);
+    background-position: center center;
+  }
+
+  .home-envelope-scene-tray {
+    left: calc(50% + var(--home-envelope-tray-shift));
+    width: min(1480px, 144vw);
+    top: calc(50% + var(--home-envelope-lift));
+  }
+}
+
+@media (max-width: 720px) {
+  .home-envelope-scene {
+    --home-envelope-width: min(88vw, 655px);
+    --home-envelope-height: calc(var(--home-envelope-width) * 755 / 655);
+    --home-envelope-lift: -0.8rem;
+    --home-envelope-tray-shift: 0px;
+    padding: 1.2rem 0 8rem;
+  }
+
+  .home-envelope-scene-tray {
+    left: calc(50% + var(--home-envelope-tray-shift));
+    width: 175.2%;
+    top: calc(50% + var(--home-envelope-lift));
+  }
+
+  .home-envelope {
+    width: var(--home-envelope-width);
+    transform: translateY(-0.8rem);
+  }
+
+  .home-envelope:hover {
+    transform: translateY(calc(-0.8rem - 2px));
+  }
+}
+
 /* Highlight series - Scroll-driven carousel */
 .highlight-series {
   --highlight-zoom: 0;
   --highlight-available-height: calc(100dvh - var(--site-header-height, 0px));
-  margin: clamp(2rem, 5vh, 4rem) auto 0;
+  margin: calc(clamp(2rem, 5vh, 4rem) + 7.2rem) auto 0;
   width: 95vw;
   max-width: 95vw;
   padding: 0;
@@ -540,8 +639,8 @@ main {
   align-items: stretch;
   min-height: 100%;
   height: 100%;
-  transform: scale(calc(0.616 + var(--highlight-zoom) * 0.284));
-  opacity: calc(0.42 + var(--highlight-zoom) * 0.58);
+  transform: scale(1);
+  opacity: 1;
   transform-origin: center center;
 }
 
@@ -845,7 +944,7 @@ main {
 
 .our-story-panel {
   width: min(97vw, 76rem);
-  margin: clamp(2rem, 5vh, 4rem) auto 0;
+  margin: calc(clamp(2rem, 5vh, 4rem) + 6rem) auto 0;
   padding:
     clamp(1.5rem, 3vw, 2.25rem)
     clamp(1.5rem, 3vw, 2.25rem)
@@ -1236,9 +1335,8 @@ main {
 }
 
 #section-home .decor-layer {
-  opacity: calc(1 - (var(--home-highlight-zoom) * 0.92));
+  opacity: 1;
   transform: none;
-  will-change: opacity;
 }
 
 .decor {
@@ -2995,7 +3093,7 @@ main {
 }
 
 #section-gallery {
-  background-image: url("images/gallery/gallery-background-upscaled.jpg");
+  background-image: url("images/home/rsvp-scene-background.png");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;

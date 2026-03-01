@@ -324,12 +324,6 @@
     }
 
     let currentIndex = -1;
-    let interactionProgress = 0;
-    const SCROLL_THRESHOLD = 260; // 50% as fast as the previous interaction speed
-    const PROGRESS_EPSILON = 0.0001;
-    const ZOOM_STAGE_SIZE = 1;
-    const CONTENT_STAGE_SIZE = Math.max(1, navItems.length - 1);
-    const MAX_PROGRESS = ZOOM_STAGE_SIZE + CONTENT_STAGE_SIZE + ZOOM_STAGE_SIZE;
 
     const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
@@ -457,55 +451,19 @@
       }
     };
 
-    const applyInteractionProgress = (progress) => {
-      interactionProgress = clamp(progress, 0, MAX_PROGRESS);
-
-      const contentStart = ZOOM_STAGE_SIZE;
-      const contentEnd = ZOOM_STAGE_SIZE + CONTENT_STAGE_SIZE;
-      let zoomProgress = 0;
-      let virtualIndex = 0;
-
-      if (interactionProgress <= contentStart) {
-        zoomProgress = interactionProgress / ZOOM_STAGE_SIZE;
-        virtualIndex = 0;
-      } else if (interactionProgress <= contentEnd) {
-        zoomProgress = 1;
-        const contentProgress = (interactionProgress - contentStart) / CONTENT_STAGE_SIZE;
-        virtualIndex = contentProgress * (navItems.length - 1);
-      } else {
-        zoomProgress = 1 - ((interactionProgress - contentEnd) / ZOOM_STAGE_SIZE);
-        virtualIndex = navItems.length - 1;
-      }
-
-      zoomProgress = clamp(zoomProgress, 0, 1);
-      highlightRoot.style.setProperty("--highlight-zoom", zoomProgress.toFixed(4));
+    const setActiveHighlightIndex = (index) => {
+      const clampedIndex = clamp(index, 0, navItems.length - 1);
+      highlightRoot.style.setProperty("--highlight-zoom", "1");
       if (homeSection) {
-        homeSection.style.setProperty("--home-highlight-zoom", zoomProgress.toFixed(4));
+        homeSection.style.setProperty("--home-highlight-zoom", "1");
       }
-      updateDotMotion(virtualIndex);
-      setActiveItem(Math.round(virtualIndex));
+      updateDotMotion(clampedIndex);
+      setActiveItem(clampedIndex);
     };
 
-    const isHomeSectionActive = () => !homeSection || homeSection.classList.contains("is-active");
-
-    // Start interaction once the full component is visible in the viewport.
-    const isFullyInViewport = () => {
-      if (!isHomeSectionActive()) {
-        return false;
-      }
-      const rect = highlightRoot.getBoundingClientRect();
-      const topBoundary = siteHeader ? siteHeader.getBoundingClientRect().bottom : 0;
-      return rect.top >= topBoundary && rect.bottom <= window.innerHeight;
-    };
-
-    const isInternallyScrolling = () =>
-      interactionProgress > PROGRESS_EPSILON && interactionProgress < MAX_PROGRESS - PROGRESS_EPSILON;
-
-    // Click navigation dots: jump into expanded state for that item.
     navItems.forEach((navItem, index) => {
       navItem.addEventListener("click", () => {
-        const contentProgress = ZOOM_STAGE_SIZE + ((index / Math.max(1, navItems.length - 1)) * CONTENT_STAGE_SIZE);
-        applyInteractionProgress(contentProgress);
+        setActiveHighlightIndex(index);
       });
     });
 
@@ -521,42 +479,9 @@
       });
     }
 
-    // Register with the global scroll-capture manager so movement stays coherent
-    // even during large inertial swipes and across direction changes.
-    scrollCaptureManager.register({
-      priority: 100,
-      isEnabled: isHomeSectionActive,
-      shouldHandle: (deltaY) => {
-        if (deltaY === 0) {
-          return false;
-        }
+    window.addEventListener("resize", () => setActiveHighlightIndex(Math.max(0, currentIndex)), { passive: true });
 
-        if (isInternallyScrolling()) {
-          return true;
-        }
-
-        if (!isFullyInViewport()) {
-          return false;
-        }
-
-        if (deltaY > 0) {
-          return interactionProgress < MAX_PROGRESS - PROGRESS_EPSILON;
-        }
-
-        return interactionProgress > PROGRESS_EPSILON;
-      },
-      consume: (deltaY) => {
-        const previousProgress = interactionProgress;
-        const nextProgress = clamp(previousProgress + (deltaY / SCROLL_THRESHOLD), 0, MAX_PROGRESS);
-        applyInteractionProgress(nextProgress);
-        return (nextProgress - previousProgress) * SCROLL_THRESHOLD;
-      },
-    });
-
-    window.addEventListener("resize", () => applyInteractionProgress(interactionProgress), { passive: true });
-
-    // Start collapsed.
-    applyInteractionProgress(0);
+    setActiveHighlightIndex(0);
   };
 
   const highlightRoot = document.querySelector("[data-highlight-root]");
